@@ -37,6 +37,7 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
     va <- igraph::as_data_frame(g, what = "vertices")
     flag <- function(col) if (col %in% names(va)) va[[col]] %in% TRUE else rep(FALSE, nrow(va))
     visits <- res_report$visite_autoraute
+    btw <- igraph::betweenness(g)   # the dashboard divides it by degree (bridge score)
     nodes <- data.frame(
         id     = va$name,
         label  = ifelse(is.na(va$display_name) | va$display_name == "", va$name, va$display_name),
@@ -44,6 +45,7 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
         seed   = va$input_diffusion %in% TRUE,
         visits = visits$nb.visite[match(va$name, visits$name)],
         z      = unname(res_diffusion$z_scores[va$name]),
+        btw    = round(unname(btw[va$name])),
         tox2014   = flag("gene_hepatox_Toxicology2014") | flag("protein_hepatox_Toxicology2014"),
         tox2020   = flag("gene_hepatox_ToxicologyInVitro2020") | flag("protein_hepatox_ToxicologyInVitro2020"),
         toxcustom = flag("custom_hepatox_custom_romain") | flag("protein_hepatox_custom_romain"),
@@ -92,6 +94,7 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
         s <- dist[dist$drug_name == d, ]; if (!nrow(s)) return(NA_character_)
         paste(unique(s$input_display_name[s$distance == min(s$distance)]), collapse = ", ") }, "")
     drugs$distance <- vapply(drugs$name, function(d) suppressWarnings(min(dist$distance[dist$drug_name == d])), 0)
+    drugs$n_seeds <- vapply(drugs$name, function(d) length(unique(dist$input_name[dist$drug_name == d])), 0)
     drugs$targets <- vapply(drugs$name, function(d)
         paste(unique(res_report$drugs.targets$target_display_name[res_report$drugs.targets$drug_name == d]), collapse = ", "), "")
     drugs$side_effects <- vapply(drugs$name, function(d) sum(se$drug_id == d), 0)

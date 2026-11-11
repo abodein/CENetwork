@@ -177,7 +177,8 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
           <option value="tox2014">Hepatotox genes — Toxicology 2014</option><option value="tox2020">Hepatotox genes — Toxicol. in Vitro 2020</option>
           <option value="toxcustom">Hepatotox genes — in-house list</option><option value="dili">DILI-labelled drugs (Most / Less)</option><option value="sig">Significant terms (diffusion)</option>
         </select></div>
-      <div><h3>Node size</h3><select id="size-by" style="width:100%"><option value="visits">Diffusion visits</option><option value="degree">Degree in subnetwork</option><option value="none">Uniform</option></select></div>
+      <div><h3>Node size</h3><select id="size-by" style="width:100%"><option value="visits">Diffusion visits</option><option value="degree">Degree in subnetwork</option><option value="bridge">Bridge score</option><option value="none">Uniform</option></select></div>
+      <div><h3>Bridge nodes</h3><div class="small muted" style="margin-bottom:4px">Betweenness ÷ degree: nodes the seed→term paths must cross, hubs excluded.</div><div id="bridges" class="small"></div></div>
       <div><label class="layer"><input type="checkbox" id="show-labels" checked> Show labels</label>
            <label class="layer"><input type="checkbox" id="physics"> Live layout</label></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="net-fit">Fit</button><button class="btn ghost" id="net-reset">Reset</button></div>
@@ -296,7 +297,7 @@ D.terms.forEach(t => { t.sig = {ora: t.ora_padj != null && t.ora_padj < CUT, gse
 const nodeById = new Map(D.nodes.map(n => [n.id, n]));
 const adj = new Map(D.nodes.map(n => [n.id, []]));
 D.edges.forEach(e => { adj.get(e.from)?.push(e.to); adj.get(e.to)?.push(e.from); });
-D.nodes.forEach(n => n.degree = adj.get(n.id).length);
+D.nodes.forEach(n => { n.degree = adj.get(n.id).length; n.bridge = n.degree ? +(n.btw / n.degree).toFixed(1) : 0; });
 const termById = new Map(D.terms.map(t => [t.id, t]));
 
 // ---- header, tabs, theme ---------------------------------------------------
@@ -495,11 +496,15 @@ let net = null, nodesDS, edgesDS, hidden = new Set(), selNode = null, pathSet = 
 $("#node-names").innerHTML = D.nodes.map(n => `<option value="${esc(n.label)}">${esc(TYPES[n.type]?.[0] || n.type)}</option>`).join("");
 $("#layers").innerHTML = Object.entries(TYPES).filter(([t]) => D.nodes.some(n => n.type === t)).map(([t, [n, c]]) =>
   `<label class="layer"><input type="checkbox" data-t="${t}" checked><i style="background:${cvar(c)}"></i>${n}<span class="n">${D.nodes.filter(x => x.type === t).length}</span></label>`).join("");
+$("#bridges").innerHTML = D.nodes.filter(n => !n.seed).sort((a, b) => b.bridge - a.bridge).slice(0, 10)
+  .map(n => `<div><i style="background:${cvar(TYPES[n.type]?.[1] || "--adlab-mute")};display:inline-block;width:8px;height:8px;border-radius:50%"></i>
+    <a href="#" data-n="${esc(n.id)}">${esc(n.label)}</a> <span class="muted">${n.bridge} · deg ${n.degree}</span></div>`).join("");
+$("#bridges").onclick = e => { const a = e.target.closest("a[data-n]"); if (a) { e.preventDefault(); focusNode(a.dataset.n); } };
 function hlMatch(n, k) { return k === "seed" ? n.seed : k === "dili" ? /Most|Less/.test(n.dili || "") : k === "sig" ? !!termById.get(n.id)?.sig.dif : !!n[k]; }
 function nodeStyle(n) {
   const base = css(TYPES[n.type]?.[1] || "--adlab-mute"), hl = $("#hl-list").value, ink = css("--adlab-ink"), red = ink;
   const dim = (pathSet && !pathSet.has(n.id)) || (hl && !hlMatch(n, hl));
-  const sb = $("#size-by").value, v = sb === "visits" ? (n.visits || 1) : sb === "degree" ? n.degree : 4;
+  const sb = $("#size-by").value, v = sb === "visits" ? (n.visits || 1) : sb === "degree" ? n.degree : sb === "bridge" ? n.bridge / 5 : 4;
   return {id: n.id, label: $("#show-labels").checked ? n.label : undefined, shape: n.seed ? "star" : "dot",
     size: sb === "none" ? 12 : 8 + 5 * Math.sqrt(v), hidden: hidden.has(n.type),
     color: {background: base, border: (hl && hlMatch(n, hl)) || (pathSet && pathSet.has(n.id)) ? red : base, highlight: {background: base, border: red}},
@@ -551,7 +556,7 @@ function inspect(id, traced) {
   const ps = seedPaths(id);
   $("#inspector").innerHTML = `<div><span class="pill" style="background:color-mix(in srgb, ${cvar(TYPES[n.type]?.[1] || "--adlab-mute")} 22%, transparent)">${esc(TYPES[n.type]?.[0] || n.type)}</span>${n.seed ? ' <span class="pill">signature seed</span>' : ""}</div>
     <h2 style="margin-top:8px">${esc(n.label)}</h2><div class="small">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.id)}</a>` : esc(n.id)}</div>
-    <dl class="kv"><dt>Degree</dt><dd>${n.degree}</dd>${n.visits ? `<dt>Diffusion visits</dt><dd>${n.visits}</dd>` : ""}${n.z != null ? `<dt>Permutation z</dt><dd>${fmt(n.z)}</dd>` : ""}
+    <dl class="kv"><dt>Degree</dt><dd>${n.degree}</dd><dt>Bridge score</dt><dd>${n.bridge} <span class="muted">(betweenness ${n.btw})</span></dd>${n.visits ? `<dt>Diffusion visits</dt><dd>${n.visits}</dd>` : ""}${n.z != null ? `<dt>Permutation z</dt><dd>${fmt(n.z)}</dd>` : ""}
       ${n.dili ? `<dt>DILIrank</dt><dd>${esc(n.dili.replace(/^v/, ""))}</dd>` : ""}
       ${[["tox2014", "Toxicology 2014"], ["tox2020", "Toxicol. in Vitro 2020"], ["toxcustom", "In-house list"]].filter(([k]) => n[k]).length ? `<dt>Curated lists</dt><dd>${[["tox2014", "Toxicology 2014"], ["tox2020", "Toxicol. in Vitro 2020"], ["toxcustom", "In-house"]].filter(([k]) => n[k]).map(x => `<span class="pill">${x[1]}</span>`).join("")}</dd>` : ""}</dl>
     ${t ? `<h3>Evidence</h3>${METHODS.map(m => `<div class="stat"><b style="color:var(${m.c})">${m.n}</b><div>${t[m.k + "_padj"] == null ? '<span class="ns">—</span>' : `${fmtP(t[m.k + "_padj"])} ${t.sig[m.k] ? "✓" : '<span class="ns">n.s.</span>'}`}</div></div>`).join("")}
@@ -574,18 +579,19 @@ const renderDrugs = sortable($("#d-table"), drugRows, [
   {k:"name", n:"Drug", v:d => (d.drug_name || "").toLowerCase(), h:d => `${esc(d.drug_name)}<div class="small muted">${esc(d.drugbank_id || d.name)}</div>`},
   {k:"dili", n:"DILIrank", v:d => d.vDILIConcern || "~", h:d => diliPill(d.vDILIConcern)},
   {k:"dist", n:"Distance", v:d => d.distance, h:d => d.distance ?? "—", cls:"num"},
+  {k:"ns", n:"Seeds reaching", v:d => -d.n_seeds, h:d => d.n_seeds, cls:"num"},
   {k:"seed", n:"Closest seeds", v:d => d.closest_seed, h:d => `<span class="small">${esc(d.closest_seed || "—")}</span>`},
   {k:"tg", n:"Targets in subnetwork", v:d => d.targets, h:d => `<span class="small">${esc(d.targets || "—")}</span>`},
   {k:"se", n:"Side effects", v:d => -d.side_effects, h:d => d.side_effects, cls:"num"}
 ], d => openDrug(d), () => selDrug);
 ["#d-search", "#d-dili"].forEach(s => $(s).addEventListener("input", renderDrugs));
 $("#d-export").onclick = () => downloadCSV(`${fileBase}_drugs.csv`, $("#d-table")._rows, [["drugbank_id", d => d.name], ["drug", d => d.drug_name], ["dilirank", d => d.vDILIConcern],
-  ["distance_to_signature", d => d.distance], ["closest_seeds", d => d.closest_seed], ["targets", d => d.targets], ["n_side_effects", d => d.side_effects]]);
+  ["distance_to_signature", d => d.distance], ["n_seeds_reaching", d => d.n_seeds], ["closest_seeds", d => d.closest_seed], ["targets", d => d.targets], ["n_side_effects", d => d.side_effects]]);
 const SEV = ["Death", "Lifethreatening", "Severe", "Moderate", "Mild"];
 function openDrug(d) { selDrug = d;
   const se = D.side_effects.filter(s => s.drug_id === d.name).sort((a, b) => (SEV.indexOf(a.severity) + 10 * (a.severity == null)) - (SEV.indexOf(b.severity) + 10 * (b.severity == null)));
   $("#d-detail").innerHTML = `<h2>${esc(d.drug_name)}</h2><div class="small"><a href="https://go.drugbank.com/drugs/${esc(d.name)}" target="_blank" rel="noopener">${esc(d.name)}</a> ${d.chembl_id ? "· " + esc(d.chembl_id) : ""} ${diliPill(d.vDILIConcern)}</div>
-    <dl class="kv"><dt>Distance</dt><dd>${d.distance ?? "—"} step(s) from the signature</dd><dt>Closest seeds</dt><dd>${esc(d.closest_seed || "—")}</dd><dt>Targets</dt><dd>${esc(d.targets || "—")}</dd></dl>
+    <dl class="kv"><dt>Distance</dt><dd>${d.distance ?? "—"} step(s) from the signature</dd><dt>Seeds reaching it</dt><dd>${d.n_seeds} of ${D.counts.seeds}</dd><dt>Closest seeds</dt><dd>${esc(d.closest_seed || "—")}</dd><dt>Targets</dt><dd>${esc(d.targets || "—")}</dd></dl>
     <h3>Side effects in subnetwork (${se.length})</h3><div>${se.length ? se.map(s => `<span class="pill ${/Death|Life/.test(s.severity || "") ? "most" : ""}" title="${esc(s.severity || "severity unknown")}">${esc(s.side_effect)}</span>`).join("") : '<span class="small muted">None</span>'}</div>
     <button class="btn" style="margin-top:12px" id="d-to-net">Show in network</button>`;
   $("#d-to-net").onclick = () => { show("network"); focusNode(d.name, true); };
