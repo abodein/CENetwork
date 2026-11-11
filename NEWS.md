@@ -1,5 +1,20 @@
 # CENetwork (development)
 
+### Interactive hypothesis dashboard
+
+- New `produce_dashboard()`: a single self-contained HTML file (works offline)
+  that puts ORA, GSEA and network diffusion side by side on the same signature
+  and the same curated hepatotoxicity term universe. Linked views: Key
+  Characteristic profile, candidate mechanisms ranked by agreement between
+  methods, network explorer with seed-to-term path tracing and curated-list
+  highlighting, reached drugs with DILIrank labels (exploratory signal),
+  signature volcano, CSV exports, light/dark theme, deep links (`#network`).
+- New dataset `hepatotox_kc`: Reactome pathway → Key Characteristic mapping
+  (Tsai et al. 2025).
+- Example: `data-raw/dashboard_apap.R` (acetaminophen, liver_1.8).
+- Fix: the Quarto dashboard counted "Ambiguous DILI" drugs with a mistyped
+  label and always reported 0.
+
 ### Liver network v1.8 becomes the reference
 
 - New datasets `liver_1.8_network` and `liver_1.8_rwr_closest_dfr`. v1.8 is v1.7

@@ -144,3 +144,17 @@
 #'
 "comparison_ora_gsea"
 
+
+
+#' Reactome pathways mapped to the Key Characteristics of hepatotoxicants
+#'
+#' Long table linking Reactome pathways to the 11 Key Characteristic umbrella
+#' terms of hepatotoxicants (Rusyn et al. 2021), using the peer-reviewed
+#' pathway-level mapping of Tsai et al. 2025 (Toxicol Sci,
+#' doi:10.1093/toxsci/kfaf036). It defines the pathway layer of
+#' \code{liver_1.8_network} and the Key Characteristic view of
+#' \code{produce_dashboard()}. Built by \code{data-raw/hepatotox_kc.R}.
+#'
+#' @format a data.frame with columns \code{pathway_id}, \code{pathway_name}, \code{kc}
+#'
+"hepatotox_kc"

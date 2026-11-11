@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENetwork · __TITLE__</title>
+<style>/*__VIS_CSS__*/</style>
+<style>
+/* AD Lab tokens (adlab-brand skill, adlab-tokens.css) — light reference + dark */
+:root{
+  --adlab-primary:#1A468F;--adlab-primary-soft:#9DD3E4;--adlab-ink:#333333;--adlab-paper:#ffffff;--adlab-on-primary:#ffffff;
+  --adlab-rule:#DEDEDF;--adlab-mute:#a9a9a9;--adlab-link:#026dba;--adlab-link-hover:#33a4f5;--adlab-tint:#e0f3ff;
+  --adlab-accent-1:#6B5FAC;--adlab-accent-1-bg:#ECEBF4;--adlab-accent-2:#21A3BF;--adlab-accent-2-bg:#EBF8FB;
+  --adlab-accent-3:#DC3030;--adlab-accent-3-bg:#FBE9E9;--adlab-accent-4:#5D9FFF;--adlab-accent-4-bg:#E7F1FF;
+  --adlab-accent-5:#AF30AB;--adlab-accent-5-bg:#FCF2FC;--adlab-code-fg:#92278F;--adlab-code-bg:#FCF2FC;
+  --adlab-font-sans:"DejaVu Sans","Helvetica Neue",Arial,sans-serif;--adlab-font-mono:Consolas,"DejaVu Sans Mono",SFMono-Regular,monospace;
+  --adlab-canvas:radial-gradient(900px 620px at 6% 0%,rgba(93,159,255,.24),transparent 70%),radial-gradient(820px 620px at 96% 6%,rgba(107,95,172,.20),transparent 70%),radial-gradient(1000px 720px at 55% 105%,rgba(33,163,191,.16),transparent 70%),#edf1f8;
+  --adlab-glass:rgba(255,255,255,.58);--adlab-glass-read:rgba(255,255,255,.70);--adlab-glass-strong:rgba(255,255,255,.80);
+  --adlab-glass-edge:rgba(255,255,255,.90);--adlab-glass-line:rgba(26,70,143,.10);--adlab-focus:#ffffff;
+  --adlab-shadow:0 10px 34px rgba(26,70,143,.09),0 1px 2px rgba(26,70,143,.05);--adlab-shadow-focus:0 18px 44px rgba(26,70,143,.14),0 2px 4px rgba(26,70,143,.05);
+  --adlab-ink-soft:#5f6673;--adlab-glass-blur:blur(22px) saturate(150%);
+  --adlab-radius-lg:22px;--adlab-radius-md:14px;--adlab-radius-sm:10px;--adlab-radius-pill:999px;
+  /* method colours: ORA violet, GSEA teal, diffusion lab blue */
+  --m-ora:var(--adlab-accent-1);--m-gsea:var(--adlab-accent-2);--m-dif:var(--adlab-primary);
+}
+:root[data-theme="dark"]{
+  --adlab-primary:#6E9FE0;--adlab-ink:#e8eaed;--adlab-paper:#14181d;--adlab-on-primary:#0d1117;--adlab-rule:#2b323c;--adlab-mute:#8a93a0;
+  --adlab-link:#58b4ff;--adlab-link-hover:#9ad2ff;--adlab-tint:#1e2937;
+  --adlab-accent-1:#9A8FD8;--adlab-accent-1-bg:#23202e;--adlab-accent-2:#4FC3DC;--adlab-accent-2-bg:#142a30;
+  --adlab-accent-3:#FF6B6B;--adlab-accent-3-bg:#2e1b1b;--adlab-accent-4:#7FB3FF;--adlab-accent-4-bg:#16233a;
+  --adlab-accent-5:#D96FD5;--adlab-accent-5-bg:#2c1a2c;--adlab-code-fg:#D98FD6;--adlab-code-bg:#241d24;
+  --adlab-canvas:radial-gradient(900px 620px at 6% 0%,rgba(110,159,224,.16),transparent 70%),radial-gradient(820px 620px at 96% 6%,rgba(154,143,216,.14),transparent 70%),radial-gradient(1000px 720px at 55% 105%,rgba(79,195,220,.10),transparent 70%),#0f1318;
+  --adlab-glass:rgba(29,35,43,.62);--adlab-glass-read:rgba(29,35,43,.78);--adlab-glass-strong:rgba(40,47,57,.85);
+  --adlab-glass-edge:rgba(255,255,255,.08);--adlab-glass-line:rgba(255,255,255,.08);--adlab-focus:#1b2129;
+  --adlab-shadow:0 10px 34px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--adlab-shadow-focus:0 18px 44px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);
+  --adlab-ink-soft:#a3abb6;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--adlab-canvas);background-attachment:fixed;color:var(--adlab-ink);font:14px/1.45 var(--adlab-font-sans)}
+a{color:var(--adlab-link)}a:hover{color:var(--adlab-link-hover)}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 20px 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:18px}
+header.top h1{margin:0;font-size:22px;color:var(--adlab-primary)}
+header.top .sub{color:var(--adlab-ink-soft);font-size:12.5px}
+.grow{flex:1}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:var(--adlab-radius-pill);background:var(--adlab-glass);border:1px solid var(--adlab-glass-edge);box-shadow:var(--adlab-shadow);backdrop-filter:var(--adlab-glass-blur);-webkit-backdrop-filter:var(--adlab-glass-blur)}
+.tab{font-weight:600;font-size:13.5px;color:var(--adlab-ink-soft);background:none;border:0;border-radius:var(--adlab-radius-pill);padding:7px 16px;cursor:pointer}
+.tab:hover{color:var(--adlab-ink)}.tab[aria-selected="true"]{background:var(--adlab-primary);color:var(--adlab-on-primary)}
+.icon-btn{background:var(--adlab-glass-strong);border:1px solid var(--adlab-glass-edge);border-radius:var(--adlab-radius-pill);padding:6px 12px;cursor:pointer}
+.card{background:var(--adlab-glass);border:1px solid var(--adlab-glass-edge);border-radius:var(--adlab-radius-lg);box-shadow:var(--adlab-shadow);backdrop-filter:var(--adlab-glass-blur);-webkit-backdrop-filter:var(--adlab-glass-blur);padding:16px 20px;min-width:0}
+.card.read{background:var(--adlab-glass-read)}
+/* no blur behind canvases: backdrop-filter breaks their compositing */
+.card.canvas{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--adlab-glass-strong)}.card.focus{background:var(--adlab-focus);box-shadow:var(--adlab-shadow-focus)}
+.card h2{margin:0 0 4px;font-size:16px;color:var(--adlab-primary)}
+.card .hint{margin:0 0 12px;font-size:12px;color:var(--adlab-ink-soft)}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;gap:16px}
+.g-over{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.g-net{grid-template-columns:250px minmax(0,1fr) 320px;height:calc(100vh - 120px);min-height:560px}
+.g-terms{grid-template-columns:minmax(0,1fr) 360px}
+.g-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:1100px){.g-over,.g-net,.g-terms,.g-2{grid-template-columns:1fr}.g-net{height:auto}.card.canvas{height:70vh}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--adlab-glass-strong);border:1px solid var(--adlab-glass-edge);border-radius:var(--adlab-radius-md);padding:10px 14px}
+.kpi b{display:block;font-size:24px;color:var(--adlab-primary);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--adlab-ink-soft)}
+.kpi i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--adlab-ink-soft);margin:4px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* KC profile */
+.kc-row{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:10px;align-items:center;padding:5px 8px;border-radius:var(--adlab-radius-sm);cursor:pointer}
+.kc-row:hover{background:var(--adlab-glass-line)}
+.kc-name{font-size:12.5px}
+.bars{display:flex;flex-direction:column;gap:2px}
+.bar{height:7px;border-radius:4px;min-width:2px}
+.bar-lab{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--adlab-ink-soft)}
+/* tables */
+.tbl-wrap{overflow:auto;max-height:calc(100vh - 260px);border-radius:var(--adlab-radius-sm)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--adlab-focus);text-align:left;font-weight:600;color:var(--adlab-ink-soft);font-size:12px;padding:8px;border-bottom:1px solid var(--adlab-rule);cursor:pointer;white-space:nowrap;user-select:none}
+th[data-sort]:after{content:" ↕";color:var(--adlab-mute)}th.asc:after{content:" ↑";color:var(--adlab-primary)}th.desc:after{content:" ↓";color:var(--adlab-primary)}
+td{padding:7px 8px;border-bottom:1px solid var(--adlab-glass-line);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--adlab-glass-line)}tbody tr.sel{background:var(--adlab-tint)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--adlab-ink-soft)}.small{font-size:12px}
+.pill{display:inline-block;font-size:11px;line-height:1.5;border-radius:var(--adlab-radius-pill);padding:1px 8px;margin:1px 3px 1px 0;background:var(--adlab-glass-strong);border:1px solid var(--adlab-glass-edge);white-space:nowrap}
+.pill.kc{background:var(--adlab-accent-4-bg)}
+.pill.most{background:var(--adlab-accent-3-bg);border-color:var(--adlab-accent-3)}.pill.less{background:var(--adlab-accent-1-bg)}.pill.no{background:var(--adlab-accent-2-bg)}
+.dots{white-space:nowrap;letter-spacing:2px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--adlab-mute)}
+.dot.on{border-color:transparent}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.filters input[type=search],.filters select,.side select,.side input[type=search]{background:var(--adlab-glass-strong);border:1px solid var(--adlab-rule);border-radius:var(--adlab-radius-sm);padding:6px 10px;min-width:0}
+.filters input[type=search]{flex:1;min-width:180px}
+.chip{border:1px solid var(--adlab-rule);background:var(--adlab-glass-strong);border-radius:var(--adlab-radius-pill);padding:4px 11px;cursor:pointer;font-size:12.5px}
+.chip[aria-pressed="true"]{background:var(--adlab-primary);color:var(--adlab-on-primary);border-color:transparent}
+.btn{border:0;background:var(--adlab-primary);color:var(--adlab-on-primary);border-radius:var(--adlab-radius-pill);padding:7px 14px;cursor:pointer;font-weight:600;font-size:12.5px}
+.btn.ghost{background:var(--adlab-glass-strong);color:var(--adlab-ink);border:1px solid var(--adlab-rule)}
+.btn:disabled{opacity:.45;cursor:default}
+/* network */
+/* absolute: a percentage height would let vis-network grow the canvas in a resize loop */
+.card.canvas{position:relative;min-height:520px}
+#net{position:absolute;inset:10px;border-radius:var(--adlab-radius-md)}
+.side{display:flex;flex-direction:column;gap:12px;overflow:auto}
+.side h3{margin:4px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--adlab-ink-soft)}
+.layer{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px;cursor:pointer}
+.layer i{width:11px;height:11px;border-radius:50%;flex:none}.layer .n{margin-left:auto;color:var(--adlab-ink-soft);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:8px 0}.kv dt{color:var(--adlab-ink-soft)}.kv dd{margin:0}
+.stat{display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--adlab-glass-line);font-size:13px}
+.stat b{font-size:12px}.ns{color:var(--adlab-ink-soft)}
+.path{font-size:12.5px;line-height:1.9}.path span{white-space:nowrap}
+.note{border-radius:var(--adlab-radius-md);padding:10px 14px;font-size:12.5px;margin:10px 0;background:var(--adlab-accent-3-bg);border-left:4px solid var(--adlab-accent-3)}
+.note.info{background:var(--adlab-accent-1-bg);border-left-color:var(--adlab-accent-1)}
+.list-hyp{display:flex;flex-direction:column;gap:2px}
+.hyp{display:grid;grid-template-columns:1fr auto;gap:10px;padding:7px 10px;border-radius:var(--adlab-radius-sm);cursor:pointer;align-items:center}
+.hyp:hover{background:var(--adlab-glass-line)}
+.combo{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+svg text{fill:var(--adlab-ink-soft);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--adlab-focus);border:1px solid var(--adlab-rule);box-shadow:var(--adlab-shadow);border-radius:var(--adlab-radius-sm);padding:6px 10px;font-size:12px;display:none;z-index:10}
+div.vis-tooltip{font-family:var(--adlab-font-sans);background:var(--adlab-focus);color:var(--adlab-ink);border:1px solid var(--adlab-rule);border-radius:8px;box-shadow:var(--adlab-shadow)}
+code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:var(--adlab-code-bg);padding:0 4px;border-radius:4px}
+.empty{color:var(--adlab-ink-soft);font-size:13px;padding:20px 0;text-align:center}
+:focus-visible{outline:2px solid var(--adlab-primary);outline-offset:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><h1 id="title"></h1><div class="sub" id="subtitle"></div></div>
+  <div class="grow"></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <button class="icon-btn" id="theme" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+</header>
+
+<section class="view" id="v-overview">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid g-over">
+    <div class="card focus">
+      <h2>Candidate mechanisms</h2>
+      <p class="hint">Terms called by at least two methods first, then diffusion-specific terms. Click a term to open its evidence.</p>
+      <div class="list-hyp" id="hyp-list"></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2>Key Characteristics of hepatotoxicants</h2>
+        <p class="hint">Significant Reactome pathways per Key Characteristic (Rusyn 2021; pathway mapping Tsai 2025). Click a row to list its terms.</p>
+        <div class="legend"><span><i style="background:var(--m-ora)"></i>ORA</span><span><i style="background:var(--m-gsea)"></i>GSEA</span><span><i style="background:var(--m-dif)"></i>Diffusion</span></div>
+        <div id="kc-profile"></div>
+      </div>
+      <div class="card">
+        <h2>Agreement between methods</h2>
+        <p class="hint">Number of significant terms per combination of methods (shared GO + Reactome universe).</p>
+        <div id="combos"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-network">
+  <div class="grid g-net">
+    <div class="card side">
+      <div><h3>Find a node</h3><input type="search" id="net-search" list="node-names" placeholder="Gene, drug, term…" style="width:100%"><datalist id="node-names"></datalist></div>
+      <div><h3>Layers</h3><div id="layers"></div></div>
+      <div><h3>Highlight curated list</h3>
+        <select id="hl-list" style="width:100%">
+          <option value="">None</option><option value="seed">Signature seeds</option>
+          <option value="tox2014">Hepatotox genes — Toxicology 2014</option><option value="tox2020">Hepatotox genes — Toxicol. in Vitro 2020</option>
+          <option value="toxcustom">Hepatotox genes — in-house list</option><option value="dili">DILI-labelled drugs (Most / Less)</option><option value="sig">Significant terms (diffusion)</option>
+        </select></div>
+      <div><h3>Node size</h3><select id="size-by" style="width:100%"><option value="visits">Diffusion visits</option><option value="degree">Degree in subnetwork</option><option value="none">Uniform</option></select></div>
+      <div><label class="layer"><input type="checkbox" id="show-labels" checked> Show labels</label>
+           <label class="layer"><input type="checkbox" id="physics"> Live layout</label></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="net-fit">Fit</button><button class="btn ghost" id="net-reset">Reset</button></div>
+      <p class="hint" style="margin-top:auto">Stars are signature seeds. Click a node to inspect it, then trace its paths back to the signature.</p>
+    </div>
+    <div class="card canvas" style="padding:10px"><div id="net"></div></div>
+    <div class="card read side" id="inspector"><div class="empty">Select a node in the network.</div></div>
+  </div>
+</section>
+
+<section class="view" id="v-terms">
+  <div class="grid g-terms">
+    <div class="card read">
+      <h2>Hypotheses — enriched terms</h2>
+      <p class="hint">All terms significant (adjusted p &lt; <span class="padj-cut"></span>) in at least one method, on the curated hepatotoxicity term universe of the network.</p>
+      <div class="filters">
+        <input type="search" id="t-search" placeholder="Search term or ID…">
+        <select id="t-onto"><option value="">GO + Reactome</option><option>GO</option><option>Reactome</option></select>
+        <select id="t-kc"><option value="">All Key Characteristics</option></select>
+        <select id="t-support"><option value="1">Called by ≥ 1 method</option><option value="2">≥ 2 methods</option><option value="3">All 3 methods</option></select>
+        <span id="t-methods"></span>
+        <button class="btn ghost" id="t-export">Export CSV</button>
+      </div>
+      <div class="small muted" id="t-count" style="margin-bottom:6px"></div>
+      <div class="tbl-wrap"><table id="t-table"></table></div>
+    </div>
+    <div class="card focus side" id="t-detail"><div class="empty">Select a term to see the evidence from each method.</div></div>
+  </div>
+</section>
+
+<section class="view" id="v-drugs">
+  <div class="grid g-terms">
+    <div class="card read">
+      <h2>Drugs reached by the diffusion</h2>
+      <p class="hint">Known drugs connected to the signature through the network: candidates for mechanistic analogy (“this signature behaves like…”).</p>
+      <div class="filters"><input type="search" id="d-search" placeholder="Search drug or target…">
+        <select id="d-dili"><option value="">All DILI labels</option><option value="vMost-DILI-Concern">Most-DILI</option><option value="vLess-DILI-Concern">Less-DILI</option><option value="Ambiguous DILI-concern">Ambiguous</option><option value="vNo-DILI-Concern">No-DILI</option><option value="none">No label</option></select>
+        <button class="btn ghost" id="d-export">Export CSV</button></div>
+      <div class="tbl-wrap"><table id="d-table"></table></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card focus side" id="d-detail"><div class="empty">Select a drug to see its targets and side effects.</div></div>
+      <div class="card">
+        <h2>DILI label signal <span class="pill">exploratory</span></h2>
+        <p class="hint">Over-representation of DILIrank classes among reached drugs vs. all drugs of the network (one-sided Fisher test).</p>
+        <div id="dili"></div>
+        <div class="note">Not a DILI prediction. The tool is designed for hypothesis generation; this signal has not been validated as a classifier.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-signature">
+  <div class="grid g-2">
+    <div class="card">
+      <h2>Signature</h2>
+      <p class="hint" id="sig-hint"></p>
+      <div class="legend"><span><i style="background:var(--adlab-mute)"></i>Not DE</span><span><i style="background:var(--adlab-accent-4)"></i>DE</span><span><i style="background:var(--adlab-accent-3)"></i>Network seed</span></div>
+      <svg id="volcano" viewBox="0 0 600 420" style="width:100%;height:auto"></svg>
+    </div>
+    <div class="card read">
+      <h2>Differentially expressed genes</h2>
+      <div class="filters"><input type="search" id="g-search" placeholder="Search gene…">
+        <select id="g-filter"><option value="">All DE genes</option><option value="seed">Network seeds</option><option value="tox">In a curated hepatotox list</option></select>
+        <button class="btn ghost" id="g-export">Export CSV</button></div>
+      <div class="tbl-wrap"><table id="g-table"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-methods">
+  <div class="grid g-2">
+    <div class="card read" id="m-params"></div>
+    <div class="card read">
+      <h2>Curated hepatotoxicity resources</h2>
+      <dl class="kv" id="m-lists"></dl>
+      <h2 style="margin-top:16px">How to read this dashboard</h2>
+      <p class="small">The three methods answer different questions on the same signature. <b>ORA</b> asks whether the differentially expressed genes over-represent a term; <b>GSEA</b> whether the term's genes sit at the top or bottom of the full ranked list; <b>network diffusion</b> whether the term is reached from the signature through the liver network more often than from random seeds of the same size. Agreement raises confidence; diffusion-only terms are mechanistic leads that the gene sets alone do not show.</p>
+      <div class="note info">Terms are restricted to the curated hepatotoxicity universe of the network (GO terms and Reactome pathways mapped to the Key Characteristics of hepatotoxicants) so that the three methods are compared on the same terms.</div>
+      <div class="note">Limitations: diffusion favours highly connected nodes; GSEA does not depend on the DE threshold while ORA and diffusion do; no method here is a validated DILI classifier.</div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>/*__VIS_JS__*/</script>
+<script>
+const D = /*__DATA__*/;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtP = p => p == null ? "—" : p < 1e-3 ? p.toExponential(1) : p.toFixed(3);
+const fmt = (x, d = 2) => x == null ? "—" : (+x).toFixed(d);
+const CUT = D.padj_cut;
+const METHODS = [{k:"ora", n:"ORA", c:"--m-ora"}, {k:"gsea", n:"GSEA", c:"--m-gsea"}, {k:"dif", n:"Diffusion", c:"--m-dif"}];
+const TYPES = {"gene":["Gene","--adlab-accent-2"],"protein":["Protein","--adlab-ink-soft"],"GO":["GO term","--adlab-accent-1"],
+  "pathway":["Reactome pathway","--adlab-primary"],"drug/compound":["Drug","--adlab-accent-5"],"side_effect":["Side effect","--adlab-accent-3"]};
+const KC_SHORT = {"ACTIVATES STRESS SIGNALING PATHWAYS":"Stress signalling","ALTERS CELL PROLIFERATION AND CELL DEATH":"Proliferation / cell death",
+  "CAUSES CHOLESTASIS":"Cholestasis","CAUSES INFLAMMATION":"Inflammation","CAUSES LIVER FIBROSIS":"Fibrosis","CAUSES MITOCHONDRIAL DYSFUNCTION":"Mitochondrial dysfunction",
+  "DISRUPTS CELLULAR CYTOSKELETON":"Cytoskeleton","DISRUPTS LIPID AND PROTEIN METABOLISM OR CAUSES DYSLIPIDEMIA":"Lipid / protein metabolism",
+  "DISRUPTS TRANSPORT FUNCTION":"Transport function","INDUCES OXIDATIVE STRESS":"Oxidative stress","IS METABOLICALLY ACTIVATED OR REACTIVE":"Reactive metabolism"};
+const kcName = k => KC_SHORT[k] || k;
+
+// ---- derived data ---------------------------------------------------------
+D.terms.forEach(t => { t.sig = {ora: t.ora_padj != null && t.ora_padj < CUT, gsea: t.gsea_padj != null && t.gsea_padj < CUT, dif: t.dif_padj != null && t.dif_padj < CUT};
+  t.support = t.sig.ora + t.sig.gsea + t.sig.dif; t.kc = t.kc || []; });
+const nodeById = new Map(D.nodes.map(n => [n.id, n]));
+const adj = new Map(D.nodes.map(n => [n.id, []]));
+D.edges.forEach(e => { adj.get(e.from)?.push(e.to); adj.get(e.to)?.push(e.from); });
+D.nodes.forEach(n => n.degree = adj.get(n.id).length);
+const termById = new Map(D.terms.map(t => [t.id, t]));
+
+// ---- header, tabs, theme ---------------------------------------------------
+const P = D.params;
+$("#title").textContent = `${P.compound} — hepatotoxicity hypotheses`;
+$("#subtitle").textContent = `Open TG-GATEs human hepatocytes · ${P.dose} dose · ${P.time} · |log2FC| ≥ ${P.lfc}, FDR < ${P.fdr} · network ${P.network}`;
+$$(".padj-cut").forEach(e => e.textContent = CUT);
+const VIEWS = [["overview","Overview"],["network","Network"],["terms","Hypotheses"],["drugs","Drugs"],["signature","Signature"],["methods","Methods"]];
+$("#tabs").innerHTML = VIEWS.map(([k, n]) => `<button class="tab" role="tab" data-v="${k}">${n}</button>`).join("");
+function show(v) {
+  $$(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  if (v === "network") initNetwork();
+  if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+}
+$("#tabs").onclick = e => e.target.dataset.v && show(e.target.dataset.v);
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("cen-theme", t); } catch (e) {} if (net) styleNetwork(); drawVolcano(); }
+$("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+let savedTheme = null; try { savedTheme = localStorage.getItem("cen-theme"); } catch (e) {}
+document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+// ---- helpers ----------------------------------------------------------------
+const dots = t => `<span class="dots" title="${METHODS.filter(m => t.sig[m.k]).map(m => m.n).join(" + ")}">` +
+  METHODS.map(m => `<i class="dot ${t.sig[m.k] ? "on" : ""}" style="${t.sig[m.k] ? `background:var(${m.c})` : ""}"></i>`).join("") + "</span>";
+const kcPills = t => t.kc.map(k => `<span class="pill kc">${esc(kcName(k))}</span>`).join("");
+const termLink = id => id.startsWith("GO:") ? `https://www.ebi.ac.uk/QuickGO/term/${id}` : `https://reactome.org/content/detail/${id}`;
+function sortable(table, rows, cols, onRow, selKey, key0 = null) {
+  let key = key0, dir = 1;
+  const render = () => {
+    const r = key ? [...rows()].sort((a, b) => { const x = cols.find(c => c.k === key).v(a), y = cols.find(c => c.k === key).v(b);
+      return (x == null) - (y == null) || (x < y ? -dir : x > y ? dir : 0); }) : rows();
+    table.innerHTML = `<thead><tr>${cols.map(c => `<th data-sort="${c.k}" class="${c.k === key ? (dir > 0 ? "asc" : "desc") : ""}">${c.n}</th>`).join("")}</tr></thead>` +
+      `<tbody>${r.map((x, i) => `<tr data-i="${i}" class="${selKey && selKey() === x ? "sel" : ""}">${cols.map(c => `<td class="${c.cls || ""}">${c.h(x)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    table._rows = r;
+  };
+  table.onclick = e => {
+    const th = e.target.closest("th"); if (th) { key === th.dataset.sort ? dir = -dir : (key = th.dataset.sort, dir = 1); return render(); }
+    const tr = e.target.closest("tbody tr"); if (tr && !e.target.closest("a")) { onRow(table._rows[+tr.dataset.i]); render(); }
+  };
+  return render;
+}
+function downloadCSV(name, rows, cols) {
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const blob = new Blob([[cols.map(c => q(c[0])).join(","), ...rows.map(r => cols.map(c => q(c[1](r))).join(","))].join("\n")], {type: "text/csv"});
+  const a = Object.assign(document.createElement("a"), {href: URL.createObjectURL(blob), download: name}); a.click(); URL.revokeObjectURL(a.href);
+}
+const fileBase = P.compound.toLowerCase().replace(/\W+/g, "_");
+
+// ---- overview -------------------------------------------------------------
+const nSig = k => D.terms.filter(t => t.sig[k]).length;
+$("#kpis").innerHTML = [
+  [D.counts.de, "DE genes"], [D.counts.seeds, "Network seeds"], [D.counts.nodes, "Nodes reached"],
+  [nSig("ora"), `<i style="background:var(--m-ora)"></i>ORA terms`], [nSig("gsea"), `<i style="background:var(--m-gsea)"></i>GSEA terms`],
+  [nSig("dif"), `<i style="background:var(--m-dif)"></i>Diffusion terms`], [D.terms.filter(t => t.support >= 2).length, "Terms in ≥ 2 methods"]
+].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+
+const best = t => Math.min(...METHODS.map(m => t[m.k + "_padj"] ?? 1));
+const hypItem = t => `<div class="hyp" data-id="${esc(t.id)}"><div><div>${esc(t.name)}</div><div class="small muted">${esc(t.id)} · ${t.ontology} ${kcPills(t)}</div></div>${dots(t)}</div>`;
+const agreed = D.terms.filter(t => t.support >= 2).sort((a, b) => (b.support - a.support) || (best(a) - best(b)));
+const netOnly = D.terms.filter(t => t.sig.dif && t.support === 1).sort((a, b) => a.dif_padj - b.dif_padj);
+$("#hyp-list").innerHTML = `<h3 class="small muted" style="margin:4px 10px">Supported by several methods (${agreed.length})</h3>` +
+  (agreed.slice(0, 10).map(hypItem).join("") || '<div class="empty">None</div>') +
+  (agreed.length > 10 ? `<a href="#" class="small" style="margin:2px 10px" id="more-agreed">See all ${agreed.length} →</a>` : "") +
+  `<h3 class="small muted" style="margin:14px 10px 4px">Network-only leads — diffusion (${netOnly.length})</h3>` +
+  (netOnly.slice(0, 8).map(hypItem).join("") || '<div class="empty">None</div>');
+$("#more-agreed") && ($("#more-agreed").onclick = e => { e.preventDefault(); $("#t-support").value = "2"; $("#t-kc").value = ""; renderTerms(); show("terms"); });
+$("#hyp-list").onclick = e => { const h = e.target.closest(".hyp"); if (h) openTerm(h.dataset.id); };
+
+const kcCount = (kc, m) => D.terms.filter(t => t.sig[m] && t.kc.includes(kc)).length;
+const kcMax = Math.max(1, ...D.kc.flatMap(k => METHODS.map(m => kcCount(k, m.k))));
+$("#kc-profile").innerHTML = D.kc.map(k => `<div class="kc-row" data-kc="${esc(k)}" title="${esc(k)} — ${D.kc_background[k] || 0} pathways in the network">
+  <div class="kc-name">${esc(kcName(k))}</div><div class="bars">${METHODS.map(m => { const n = kcCount(k, m.k);
+  return `<div class="bar-lab"><div class="bar" style="width:${Math.max(0.5, 100 * n / kcMax) * 0.85}%;background:var(${m.c});opacity:${n ? 1 : .25}"></div>${n}</div>`; }).join("")}</div></div>`).join("");
+$("#kc-profile").onclick = e => { const r = e.target.closest(".kc-row"); if (!r) return; $("#t-kc").value = r.dataset.kc; $("#t-support").value = "1"; renderTerms(); show("terms"); };
+
+const combos = [["ora"],["gsea"],["dif"],["ora","gsea"],["ora","dif"],["gsea","dif"],["ora","gsea","dif"]].map(c => ({c,
+  n: D.terms.filter(t => METHODS.every(m => t.sig[m.k] === c.includes(m.k))).length}));
+const cMax = Math.max(1, ...combos.map(x => x.n));
+$("#combos").innerHTML = combos.map(x => `<div class="combo"><span>${x.c.map(k => METHODS.find(m => m.k === k).n).join(" + ")}${x.c.length === 1 ? " only" : ""}</span>
+  <div style="display:flex;gap:2px">${x.c.map(k => `<div class="bar" style="height:10px;width:${100 * x.n / cMax / x.c.length}%;background:var(${METHODS.find(m => m.k === k).c})"></div>`).join("")}</div><b class="num">${x.n}</b></div>`).join("");
+
+// ---- terms ------------------------------------------------------------------
+let selTerm = null;
+const mOn = {ora: true, gsea: true, dif: true};
+$("#t-methods").innerHTML = METHODS.map(m => `<button class="chip" data-m="${m.k}" aria-pressed="true">${m.n}</button>`).join(" ");
+$("#t-methods").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; mOn[b.dataset.m] = !mOn[b.dataset.m]; b.setAttribute("aria-pressed", mOn[b.dataset.m]); renderTerms(); };
+$("#t-kc").innerHTML += D.kc.map(k => `<option value="${esc(k)}">${esc(kcName(k))}</option>`).join("");
+function termRows() {
+  const q = $("#t-search").value.toLowerCase(), o = $("#t-onto").value, k = $("#t-kc").value, s = +$("#t-support").value;
+  return D.terms.filter(t => t.support >= s && (!o || t.ontology === o) && (!k || t.kc.includes(k)) && METHODS.some(m => mOn[m.k] && t.sig[m.k])
+    && (!q || t.name.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)));
+}
+const cell = (p, s, sig, lab) => p == null ? `<span class="ns">${lab === "z" ? "not reached" : "not tested"}</span>` : `<span class="${sig ? "" : "ns"}">${fmtP(p)}</span><br><span class="small muted">${lab} ${fmt(s)}</span>`;
+const renderTermTable = sortable($("#t-table"), termRows, [
+  {k:"name", n:"Term", v:t => t.name.toLowerCase(), h:t => `${esc(t.name)}<div class="small muted">${esc(t.id)}</div>${kcPills(t)}`},
+  {k:"ontology", n:"Source", v:t => t.ontology, h:t => t.ontology},
+  {k:"ora", n:"ORA adj. p", v:t => t.ora_padj, h:t => cell(t.ora_padj, t.ora_score, t.sig.ora, "FE"), cls:"num"},
+  {k:"gsea", n:"GSEA adj. p", v:t => t.gsea_padj, h:t => cell(t.gsea_padj, t.gsea_score, t.sig.gsea, "NES"), cls:"num"},
+  {k:"dif", n:"Diffusion adj. p", v:t => t.dif_padj, h:t => cell(t.dif_padj, t.dif_score, t.sig.dif, "z"), cls:"num"},
+  {k:"support", n:"Support", v:t => -t.support, h:dots}
+], t => openTerm(t.id, false), () => selTerm, "support");
+function renderTerms() { renderTermTable(); $("#t-count").textContent = `${$("#t-table")._rows.length} of ${D.terms.length} terms`; }
+["#t-search", "#t-onto", "#t-kc", "#t-support"].forEach(s => $(s).addEventListener("input", renderTerms));
+$("#t-export").onclick = () => downloadCSV(`${fileBase}_terms.csv`, $("#t-table")._rows, [["ID", t => t.id], ["term", t => t.name], ["ontology", t => t.ontology],
+  ["key_characteristics", t => t.kc.join("; ")], ["ora_padj", t => t.ora_padj], ["ora_fold_enrichment", t => t.ora_score], ["gsea_padj", t => t.gsea_padj],
+  ["gsea_NES", t => t.gsea_score], ["diffusion_padj", t => t.dif_padj], ["diffusion_z", t => t.dif_score], ["n_methods", t => t.support]]);
+function openTerm(id, jump = true) {
+  const t = termById.get(id); if (!t) return; selTerm = t;
+  // genes only from methods that call the term; network neighbours for the diffusion
+  const ora = new Set(t.sig.ora && t.ora_genes ? t.ora_genes.split("/") : []), gsea = new Set(t.sig.gsea && t.gsea_genes ? t.gsea_genes.split("/") : []);
+  const genes = [...new Set([...ora, ...gsea])];
+  const nbs = nodeById.has(t.id) ? adj.get(t.id).map(x => nodeById.get(x)).filter(x => x.type === "protein" || x.type === "gene") : [];
+  const both = genes.filter(g => ora.has(g) && gsea.has(g));
+  $("#t-detail").innerHTML = `<h2>${esc(t.name)}</h2><div class="small"><a href="${termLink(t.id)}" target="_blank" rel="noopener">${esc(t.id)}</a> · ${t.ontology}</div>
+    <div style="margin:8px 0">${kcPills(t) || '<span class="small muted">No Key Characteristic mapping (GO term of the curated list)</span>'}</div>
+    ${METHODS.map(m => `<div class="stat"><b style="color:var(${m.c})">${m.n}</b><div>${t[m.k + "_padj"] == null ? '<span class="ns">not tested / not reached</span>' :
+      `adj. p ${fmtP(t[m.k + "_padj"])} · ${m.k === "ora" ? "fold enrichment" : m.k === "gsea" ? "NES" : "z-score"} ${fmt(t[m.k + "_score"])} ${t.sig[m.k] ? "✓" : '<span class="ns">(n.s.)</span>'}`}</div></div>`).join("")}
+    ${genes.length ? `<h3 style="margin-top:12px">Genes behind the ORA / GSEA call</h3><div class="small">${both.length ? `<b>Shared by ORA and GSEA:</b> ${both.map(esc).join(", ")}<br>` : ""}
+      ${genes.filter(g => !both.includes(g)).map(esc).join(", ")}</div>` : ""}
+    ${t.sig.dif && nbs.length ? `<h3 style="margin-top:12px">Network evidence</h3><div class="small">Connected in the diffusion subnetwork to: ${nbs.map(x => esc(x.label) + (x.seed ? "★" : "")).join(", ")}</div>` : ""}
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="t-to-net" ${t.in_network && nodeById.has(t.id) ? "" : "disabled title='This term was not reached by the diffusion'"}>Show paths in network</button></div>
+    ${nodeById.has(t.id) ? "" : '<p class="hint" style="margin-top:8px">Not reached by the diffusion: the evidence comes from the gene sets only.</p>'}`;
+  $("#t-to-net").onclick = () => { show("network"); focusNode(t.id, true); };
+  if (jump) { show("terms"); renderTerms(); }
+}
+
+// ---- network ----------------------------------------------------------------
+let net = null, nodesDS, edgesDS, hidden = new Set(), selNode = null, pathSet = null;
+$("#node-names").innerHTML = D.nodes.map(n => `<option value="${esc(n.label)}">${esc(TYPES[n.type]?.[0] || n.type)}</option>`).join("");
+$("#layers").innerHTML = Object.entries(TYPES).filter(([t]) => D.nodes.some(n => n.type === t)).map(([t, [n, c]]) =>
+  `<label class="layer"><input type="checkbox" data-t="${t}" checked><i style="background:var(${c})"></i>${n}<span class="n">${D.nodes.filter(x => x.type === t).length}</span></label>`).join("");
+function hlMatch(n, k) { return k === "seed" ? n.seed : k === "dili" ? /Most|Less/.test(n.dili || "") : k === "sig" ? !!termById.get(n.id)?.sig.dif : !!n[k]; }
+function nodeStyle(n) {
+  const base = css(TYPES[n.type]?.[1] || "--adlab-mute"), hl = $("#hl-list").value, ink = css("--adlab-ink"), red = ink;
+  const dim = (pathSet && !pathSet.has(n.id)) || (hl && !hlMatch(n, hl));
+  const sb = $("#size-by").value, v = sb === "visits" ? (n.visits || 1) : sb === "degree" ? n.degree : 4;
+  return {id: n.id, label: $("#show-labels").checked ? n.label : undefined, shape: n.seed ? "star" : "dot",
+    size: sb === "none" ? 12 : 8 + 5 * Math.sqrt(v), hidden: hidden.has(n.type),
+    color: {background: base, border: (hl && hlMatch(n, hl)) || (pathSet && pathSet.has(n.id)) ? red : base, highlight: {background: base, border: red}},
+    borderWidth: (hl && hlMatch(n, hl)) || (pathSet && pathSet.has(n.id)) ? 3 : 1, opacity: dim ? 0.15 : 1,
+    font: {color: ink, size: ["GO", "pathway", "drug/compound", "side_effect"].includes(n.type) ? 26 : 18, strokeWidth: 4, strokeColor: css("--adlab-focus")},
+    title: Object.assign(document.createElement("div"), {innerHTML: `<b>${esc(n.label)}</b><br>${esc(TYPES[n.type]?.[0] || n.type)}${n.seed ? " · signature seed" : ""}${n.visits ? `<br>${n.visits} diffusion visits` : ""}`})};
+}
+function edgeStyle(e, i) { const on = !pathSet || (pathSet.has(e.from) && pathSet.has(e.to) && pathEdges.has(e.from + "|" + e.to));
+  return {id: i, from: e.from, to: e.to, color: {color: on && pathSet ? css("--adlab-ink") : css("--adlab-mute"), opacity: pathSet ? (on ? 0.95 : 0.06) : 0.35}, width: on && pathSet ? 2.5 : 1}; }
+let pathEdges = new Set();
+function styleNetwork() { if (!net) return; nodesDS.update(D.nodes.map(nodeStyle)); edgesDS.update(D.edges.map(edgeStyle)); }
+function initNetwork() {
+  if (net) return;
+  nodesDS = new vis.DataSet(D.nodes.map(nodeStyle)); edgesDS = new vis.DataSet(D.edges.map(edgeStyle));
+  net = new vis.Network($("#net"), {nodes: nodesDS, edges: edgesDS}, {
+    physics: {solver: "forceAtlas2Based", forceAtlas2Based: {gravitationalConstant: -60, springLength: 90}, stabilization: {iterations: 400}},
+    interaction: {hover: true, tooltipDelay: 120, navigationButtons: false, keyboard: false}, edges: {smooth: false}});
+  net.once("stabilizationIterationsDone", () => net.setOptions({physics: {enabled: $("#physics").checked}}));
+  net.on("click", p => p.nodes.length ? inspect(p.nodes[0]) : null);
+}
+$("#layers").onchange = e => { const t = e.target.dataset.t; e.target.checked ? hidden.delete(t) : hidden.add(t); styleNetwork(); };
+["#hl-list", "#size-by", "#show-labels"].forEach(s => $(s).addEventListener("change", styleNetwork));
+$("#physics").onchange = e => net && net.setOptions({physics: {enabled: e.target.checked}});
+$("#net-fit").onclick = () => net && net.fit({animation: true});
+$("#net-reset").onclick = () => { pathSet = null; pathEdges = new Set(); hidden.clear(); $$("#layers input").forEach(i => i.checked = true); $("#hl-list").value = "";
+  styleNetwork(); net.unselectAll(); net.fit({animation: true}); $("#inspector").innerHTML = '<div class="empty">Select a node in the network.</div>'; };
+$("#net-search").addEventListener("change", e => { const n = D.nodes.find(x => x.label.toLowerCase() === e.target.value.toLowerCase()) || D.nodes.find(x => x.label.toLowerCase().includes(e.target.value.toLowerCase()));
+  if (n) focusNode(n.id); });
+function focusNode(id, trace) {
+  initNetwork(); if (hidden.has(nodeById.get(id).type)) { hidden.delete(nodeById.get(id).type); $(`#layers input[data-t="${CSS.escape(nodeById.get(id).type)}"]`).checked = true; }
+  if (trace) tracePaths(id); else styleNetwork();
+  net.selectNodes([id]); net.focus(id, {scale: 1.3, animation: {duration: 500}}); inspect(id, trace);
+}
+// paths from every seed to the node, via one breadth-first search from the node
+function bfs(id) { const prev = new Map([[id, null]]), q = [id];
+  for (let i = 0; i < q.length; i++) for (const nb of adj.get(q[i])) if (!prev.has(nb)) { prev.set(nb, q[i]); q.push(nb); }
+  return prev; }
+function seedPaths(id) {
+  const prev = bfs(id);
+  return D.nodes.filter(n => n.seed && n.type !== "drug/compound" && prev.has(n.id) && n.id !== id).map(s => { const p = [s.id]; let c = s.id; while (prev.get(c) != null) { c = prev.get(c); p.push(c); } return p; })
+    .sort((a, b) => a.length - b.length);
+}
+function tracePaths(id) { const ps = seedPaths(id); const minL = ps.length ? ps[0].length : 0; const keep = ps.filter(p => p.length <= minL + 1);
+  pathSet = new Set(keep.flat()); pathEdges = new Set(keep.flatMap(p => p.slice(1).flatMap((x, i) => [p[i] + "|" + x, x + "|" + p[i]]))); styleNetwork(); return keep; }
+function inspect(id, traced) {
+  const n = nodeById.get(id), t = termById.get(id); selNode = n;
+  const nb = adj.get(id).map(x => nodeById.get(x));
+  const byType = Object.entries(TYPES).map(([k, [lab]]) => [lab, nb.filter(x => x.type === k)]).filter(x => x[1].length);
+  const ps = seedPaths(id);
+  $("#inspector").innerHTML = `<div><span class="pill" style="background:color-mix(in srgb, var(${TYPES[n.type]?.[1] || "--adlab-mute"}) 22%, transparent)">${esc(TYPES[n.type]?.[0] || n.type)}</span>${n.seed ? ' <span class="pill">signature seed</span>' : ""}</div>
+    <h2 style="margin-top:8px">${esc(n.label)}</h2><div class="small">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.id)}</a>` : esc(n.id)}</div>
+    <dl class="kv"><dt>Degree</dt><dd>${n.degree}</dd>${n.visits ? `<dt>Diffusion visits</dt><dd>${n.visits}</dd>` : ""}${n.z != null ? `<dt>Permutation z</dt><dd>${fmt(n.z)}</dd>` : ""}
+      ${n.dili ? `<dt>DILIrank</dt><dd>${esc(n.dili.replace(/^v/, ""))}</dd>` : ""}
+      ${[["tox2014", "Toxicology 2014"], ["tox2020", "Toxicol. in Vitro 2020"], ["toxcustom", "In-house list"]].filter(([k]) => n[k]).length ? `<dt>Curated lists</dt><dd>${[["tox2014", "Toxicology 2014"], ["tox2020", "Toxicol. in Vitro 2020"], ["toxcustom", "In-house"]].filter(([k]) => n[k]).map(x => `<span class="pill">${x[1]}</span>`).join("")}</dd>` : ""}</dl>
+    ${t ? `<h3>Evidence</h3>${METHODS.map(m => `<div class="stat"><b style="color:var(${m.c})">${m.n}</b><div>${t[m.k + "_padj"] == null ? '<span class="ns">—</span>' : `${fmtP(t[m.k + "_padj"])} ${t.sig[m.k] ? "✓" : '<span class="ns">n.s.</span>'}`}</div></div>`).join("")}
+      <button class="btn ghost" style="margin-top:8px" id="i-term">Open in Hypotheses</button>` : ""}
+    <h3 style="margin-top:12px">Closest signature seeds</h3>
+    ${ps.length ? `<div class="path">${ps.slice(0, 4).map(p => p.map(x => `<span>${esc(nodeById.get(x).label)}</span>`).join(" → ")).join("<br>")}</div>
+      <button class="btn" style="margin-top:8px" id="i-trace">${traced ? "Paths highlighted" : "Highlight paths from seeds"}</button>` : '<div class="small muted">This node is a seed or is not connected to a seed.</div>'}
+    <h3 style="margin-top:12px">Neighbours</h3>${byType.map(([lab, xs]) => `<div class="small" style="margin-bottom:6px"><b>${lab}</b> (${xs.length}): ${xs.slice(0, 25).map(x => `<a href="#" data-n="${esc(x.id)}">${esc(x.label)}</a>`).join(", ")}${xs.length > 25 ? " …" : ""}</div>`).join("")}`;
+  $("#i-trace") && ($("#i-trace").onclick = () => focusNode(id, true));
+  $("#i-term") && ($("#i-term").onclick = () => openTerm(id));
+  $("#inspector").onclick = e => { const a = e.target.closest("a[data-n]"); if (a) { e.preventDefault(); focusNode(a.dataset.n); } };
+}
+
+// ---- drugs --------------------------------------------------------------------
+let selDrug = null;
+const diliPill = d => !d ? '<span class="muted small">—</span>' : `<span class="pill ${/Most/.test(d) ? "most" : /Less/.test(d) ? "less" : /No-/.test(d) ? "no" : ""}">${esc(d.replace(/^v/, "").replace(/-Concern|-concern/, ""))}</span>`;
+function drugRows() { const q = $("#d-search").value.toLowerCase(), f = $("#d-dili").value;
+  return D.drugs.filter(d => (!f || (f === "none" ? !d.vDILIConcern : d.vDILIConcern === f)) && (!q || (d.drug_name || "").toLowerCase().includes(q) || (d.targets || "").toLowerCase().includes(q))); }
+const renderDrugs = sortable($("#d-table"), drugRows, [
+  {k:"name", n:"Drug", v:d => (d.drug_name || "").toLowerCase(), h:d => `${esc(d.drug_name)}<div class="small muted">${esc(d.drugbank_id || d.name)}</div>`},
+  {k:"dili", n:"DILIrank", v:d => d.vDILIConcern || "~", h:d => diliPill(d.vDILIConcern)},
+  {k:"dist", n:"Distance", v:d => d.distance, h:d => d.distance ?? "—", cls:"num"},
+  {k:"seed", n:"Closest seeds", v:d => d.closest_seed, h:d => `<span class="small">${esc(d.closest_seed || "—")}</span>`},
+  {k:"tg", n:"Targets in subnetwork", v:d => d.targets, h:d => `<span class="small">${esc(d.targets || "—")}</span>`},
+  {k:"se", n:"Side effects", v:d => -d.side_effects, h:d => d.side_effects, cls:"num"}
+], d => openDrug(d), () => selDrug);
+["#d-search", "#d-dili"].forEach(s => $(s).addEventListener("input", renderDrugs));
+$("#d-export").onclick = () => downloadCSV(`${fileBase}_drugs.csv`, $("#d-table")._rows, [["drugbank_id", d => d.name], ["drug", d => d.drug_name], ["dilirank", d => d.vDILIConcern],
+  ["distance_to_signature", d => d.distance], ["closest_seeds", d => d.closest_seed], ["targets", d => d.targets], ["n_side_effects", d => d.side_effects]]);
+const SEV = ["Death", "Lifethreatening", "Severe", "Moderate", "Mild"];
+function openDrug(d) { selDrug = d;
+  const se = D.side_effects.filter(s => s.drug_id === d.name).sort((a, b) => (SEV.indexOf(a.severity) + 10 * (a.severity == null)) - (SEV.indexOf(b.severity) + 10 * (b.severity == null)));
+  $("#d-detail").innerHTML = `<h2>${esc(d.drug_name)}</h2><div class="small"><a href="https://go.drugbank.com/drugs/${esc(d.name)}" target="_blank" rel="noopener">${esc(d.name)}</a> ${d.chembl_id ? "· " + esc(d.chembl_id) : ""} ${diliPill(d.vDILIConcern)}</div>
+    <dl class="kv"><dt>Distance</dt><dd>${d.distance ?? "—"} step(s) from the signature</dd><dt>Closest seeds</dt><dd>${esc(d.closest_seed || "—")}</dd><dt>Targets</dt><dd>${esc(d.targets || "—")}</dd></dl>
+    <h3>Side effects in subnetwork (${se.length})</h3><div>${se.length ? se.map(s => `<span class="pill ${/Death|Life/.test(s.severity || "") ? "most" : ""}" title="${esc(s.severity || "severity unknown")}">${esc(s.side_effect)}</span>`).join("") : '<span class="small muted">None</span>'}</div>
+    <button class="btn" style="margin-top:12px" id="d-to-net">Show in network</button>`;
+  $("#d-to-net").onclick = () => { show("network"); focusNode(d.name, true); };
+}
+$("#dili").innerHTML = `<table><thead><tr><th>DILIrank class</th><th>Reached</th><th>Network</th><th>p</th></tr></thead><tbody>${D.dili.map(x =>
+  `<tr><td>${diliPill(x.class)}</td><td class="num">${x.k} / ${x.n}</td><td class="num">${x.K} / ${x.N}</td><td class="num">${fmtP(x.p)}</td></tr>`).join("")}</tbody></table>`;
+
+// ---- signature -------------------------------------------------------------------
+const isTox = g => g.tox2014 || g.tox2020 || g.toxcustom;
+const DE = D.genes.filter(g => g.de);
+$("#sig-hint").textContent = `${D.genes.length} measured genes, ${DE.length} differentially expressed; ${DE.filter(g => g.in_network).length} of them belong to the network gene layer and ${D.genes.filter(g => g.seed).length} start the diffusion. Hover a point; click a seed to open it in the network.`;
+function drawVolcano() {
+  const W = 600, H = 420, m = {l: 46, r: 12, t: 12, b: 36}, g = D.genes;
+  const xs = g.map(x => x.lfc), ys = g.map(x => -Math.log10(Math.max(x.fdr, 1e-300)));
+  const xm = Math.max(...xs.map(Math.abs)) * 1.05, ym = Math.max(...ys) * 1.05;
+  const X = v => m.l + (v + xm) / (2 * xm) * (W - m.l - m.r), Y = v => H - m.b - v / ym * (H - m.t - m.b);
+  const col = x => x.seed ? css("--adlab-accent-3") : x.de ? css("--adlab-accent-4") : css("--adlab-mute");
+  const ticks = (mx, n) => Array.from({length: n + 1}, (_, i) => -mx + 2 * mx * i / n);
+  $("#volcano").innerHTML = `<line x1="${m.l}" y1="${H - m.b}" x2="${W - m.r}" y2="${H - m.b}" stroke="${css("--adlab-rule")}"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H - m.b}" stroke="${css("--adlab-rule")}"/>
+    ${ticks(Math.floor(xm), 4).map(v => `<text x="${X(v)}" y="${H - m.b + 15}" text-anchor="middle">${v.toFixed(1)}</text>`).join("")}
+    ${[0, .25, .5, .75, 1].map(f => `<text x="${m.l - 6}" y="${Y(f * ym) + 4}" text-anchor="end">${(f * ym).toFixed(0)}</text>`).join("")}
+    <text x="${(W + m.l) / 2}" y="${H - 4}" text-anchor="middle">log2 fold change</text><text transform="translate(12 ${H / 2}) rotate(-90)" text-anchor="middle">−log10 FDR</text>
+    ${[-P.lfc, P.lfc].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--adlab-rule")}" stroke-dasharray="3 3"/>`).join("")}
+    ${[...g.map((x, i) => [x, i])].sort((a, b) => (a[0].seed - b[0].seed) || (a[0].de - b[0].de)).map(([x, i]) => `<circle data-i="${i}" cx="${X(x.lfc).toFixed(1)}" cy="${Y(ys[i]).toFixed(1)}" r="${x.seed ? 4.5 : 3}" fill="${col(x)}" fill-opacity="${x.seed ? .95 : x.de ? .5 : .25}" style="cursor:${x.seed ? "pointer" : "default"}"/>`).join("")}`;
+}
+const tip = $("#tip");
+$("#volcano").addEventListener("mousemove", e => { const c = e.target.closest("circle"); if (!c) return tip.style.display = "none"; const g = D.genes[+c.dataset.i];
+  tip.innerHTML = `<b>${esc(g.symbol)}</b><br>log2FC ${fmt(g.lfc)} · FDR ${fmtP(g.fdr)}${g.seed ? "<br>network seed" : ""}${isTox(g) ? "<br>curated hepatotox gene" : ""}`;
+  Object.assign(tip.style, {display: "block", left: e.clientX + 12 + "px", top: e.clientY + 12 + "px"}); });
+$("#volcano").addEventListener("mouseleave", () => tip.style.display = "none");
+$("#volcano").addEventListener("click", e => { const c = e.target.closest("circle"); if (!c) return; const g = D.genes[+c.dataset.i];
+  const n = D.nodes.find(x => x.type === "gene" && x.label === g.symbol); if (n) { show("network"); focusNode(n.id); } });
+const yes = b => b ? "✓" : "";
+function geneRows() { const q = $("#g-search").value.toLowerCase(), f = $("#g-filter").value;
+  return D.genes.filter(g => g.de && (!q || g.symbol.toLowerCase().includes(q)) && (!f || (f === "seed" ? g.seed : isTox(g)))); }
+const renderGenes = sortable($("#g-table"), geneRows, [
+  {k:"symbol", n:"Gene", v:g => g.symbol, h:g => esc(g.symbol)},
+  {k:"lfc", n:"log2FC", v:g => g.lfc, h:g => `<span style="color:${g.lfc > 0 ? "var(--adlab-accent-3)" : "var(--adlab-primary)"}">${fmt(g.lfc)}</span>`, cls:"num"},
+  {k:"fdr", n:"FDR", v:g => g.fdr, h:g => fmtP(g.fdr), cls:"num"},
+  {k:"seed", n:"Seed", v:g => !g.seed, h:g => yes(g.seed)},
+  {k:"t1", n:"Tox 2014", v:g => !g.tox2014, h:g => yes(g.tox2014)},
+  {k:"t2", n:"Tox in Vitro 2020", v:g => !g.tox2020, h:g => yes(g.tox2020)},
+  {k:"t3", n:"In-house", v:g => !g.toxcustom, h:g => yes(g.toxcustom)}
+], g => { const n = D.nodes.find(x => x.type === "gene" && x.label === g.symbol); if (n) { show("network"); focusNode(n.id); } });
+["#g-search", "#g-filter"].forEach(s => $(s).addEventListener("input", renderGenes));
+$("#g-export").onclick = () => downloadCSV(`${fileBase}_signature.csv`, $("#g-table")._rows, [["gene", g => g.symbol], ["log2FC", g => g.lfc], ["FDR", g => g.fdr],
+  ["network_seed", g => g.seed], ["hepatotox_toxicology2014", g => g.tox2014], ["hepatotox_toxicolinvitro2020", g => g.tox2020], ["hepatotox_inhouse", g => g.toxcustom]]);
+
+// ---- methods --------------------------------------------------------------------
+$("#m-params").innerHTML = `<h2>Parameters</h2><dl class="kv">${Object.entries(P).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
+  <dt>significance</dt><dd>adjusted p &lt; ${CUT} (Benjamini–Hochberg, all methods)</dd><dt>subnetwork</dt><dd>${D.counts.nodes} nodes, ${D.counts.edges} edges</dd></dl>
+  <h2 style="margin-top:16px">Methods</h2><dl class="kv"><dt>ORA</dt><dd>clusterProfiler <code>enrichGO</code> (BP) / ReactomePA <code>enrichPathway</code>; universe = all measured genes</dd>
+  <dt>GSEA</dt><dd>clusterProfiler <code>gseGO</code> / ReactomePA <code>gsePathway</code> on the full log2FC-ranked list</dd>
+  <dt>Diffusion</dt><dd>Random walk with restart on the liver heterogeneous network (CENetwork <code>get_route</code>); visit counts compared to ${esc(P.n_permut)} size-matched random seed sets</dd></dl>`;
+$("#m-lists").innerHTML = `<dt>Key Characteristics</dt><dd>11 Key Characteristics of hepatotoxicants (Rusyn et al. 2021); Reactome pathway assignment of Tsai et al. 2025 (Toxicol Sci). ${Object.values(D.kc_background).reduce((a, b) => a + b, 0)} pathway–KC links in the network.</dd>
+  <dt>GO terms</dt><dd>Curated hepatotoxicity GO terms forming the GO layer of the network.</dd>
+  <dt>Gene lists</dt><dd>Hepatotoxicity gene lists from Toxicology (2014) and Toxicology in Vitro (2020) publications, plus an in-house list (flags on network genes and proteins).</dd>
+  <dt>DILI labels</dt><dd>DILIrank (FDA) classes carried by drug nodes.</dd>`;
+
+// ---- init ---------------------------------------------------------------------
+renderTerms(); renderDrugs(); renderGenes(); drawVolcano();
+const v0 = location.hash.slice(1);
+show(VIEWS.some(v => v[0] === v0) ? v0 : "overview");
+addEventListener("hashchange", () => VIEWS.some(v => "#" + v[0] === location.hash) && show(location.hash.slice(1)));
+</script>
+</body>
+</html>

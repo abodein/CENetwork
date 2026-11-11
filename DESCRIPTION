@@ -28,7 +28,8 @@ Imports:
     AnnotationDbi,
     rmarkdown, 
     stringr,
-    knitr
+    knitr,
+    jsonlite
 Depends: 
     R (>= 3.5.0)
 RoxygenNote: 7.3.3

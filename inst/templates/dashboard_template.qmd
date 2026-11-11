@@ -144,8 +144,8 @@ va_complete <- complete_network %>% vertex_attr() %>% as.data.frame() %>%
 stat_enrich_drugs <- tribble(
   ~name, ~ki, ~Ki, ~ni, ~Ni,
   "Ambiguous DILI",
-    filter(g_attr,    vDILIConcern == "Ambiguous DILI-Concern") %>% pull(name),
-    filter(va_complete, vDILIConcern == "Ambiguous DILI-Concern") %>% pull(name),
+    filter(g_attr,    vDILIConcern == "Ambiguous DILI-concern") %>% pull(name),
+    filter(va_complete, vDILIConcern == "Ambiguous DILI-concern") %>% pull(name),
     g_attr$name, va_complete$name,
   "Less DILI",
     filter(g_attr,    vDILIConcern == "vLess-DILI-Concern") %>% pull(name),
