@@ -111,6 +111,28 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
     prox$score <- round(prox$score, 2); prox$z <- round(prox$z, 2)
     drugs$prox_z <- prox$z[match(drugs$name, prox$drug)]
 
+    # PPI modules: does the diffusion reach the toxic modules more than chance?
+    # Set-level test; the per-module test of report() has no power here (37
+    # molecules over 305 modules, nothing survives FDR).
+    module_ppi_M1_20231211 <- NULL   # declared for R CMD check; data() fills it
+    utils::data("module_ppi_M1_20231211", package = "CENetwork", envir = environment())
+    tm <- toxic_modules(complete_network, module_ppi_M1_20231211)
+    tox <- attr(tm, "toxic")
+    mo <- module_overrepresentation(res_diffusion, toxic_modules = tox,
+                                    modules = module_ppi_M1_20231211)
+    uni <- va$UNIPROT[va$type == "protein"]
+    modules <- data.frame(
+        id = tox, size = tm$n[match(tox, tm$module)],
+        touched = tox %in% mo$toxic_touched, stringsAsFactors = FALSE)
+    modules$proteins <- lapply(tox, function(m) {
+        p <- intersect(module_ppi_M1_20231211$molecule[module_ppi_M1_20231211$module == m], uni)
+        I(unname(nodes$id[match(p, va$UNIPROT)])) })
+    modules <- modules[order(-modules$touched, -lengths(modules$proteins)), ]
+    module_test <- list(n_modules = mo$n_modules, n_toxic = mo$n_toxic,
+                        n_touched = mo$n_touched, n_toxic_touched = mo$n_toxic_touched,
+                        expected = round(mo$expected, 2), odds_ratio = round(mo$odds_ratio, 2),
+                        p = mo$p_value, n_prot = attr(tm, "n_prot"))
+
     # Exploratory DILI signal: are DILI-labelled drugs over-represented among reached drugs?
     dili <- lapply(c("vMost-DILI-Concern", "vLess-DILI-Concern", "Ambiguous DILI-concern", "vNo-DILI-Concern"), function(cl) {
         k <- sum(drugs$vDILIConcern %in% cl); n <- nrow(drugs)
@@ -131,6 +153,7 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
                       nodes = nrow(nodes), edges = nrow(edges)),
         nodes = nodes, edges = edges, terms = terms, genes = genes,
         drugs = drugs, side_effects = se, dili = dili, prox = prox,
+        modules = modules, module_test = module_test,
         kc = sort(unique(hepatotox_kc$kc)),
         kc_background = as.list(table(hepatotox_kc$kc[hepatotox_kc$pathway_id %in% full_va$name])))
 

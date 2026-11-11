@@ -152,6 +152,12 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
         </div>
       </div>
       <div class="card">
+        <h2>Toxic PPI modules</h2>
+        <p class="hint" id="mod-hint"></p>
+        <div id="mod-stat" class="g-2" style="display:grid;gap:6px"></div>
+        <div class="tbl-wrap" style="max-height:260px;margin-top:8px"><table id="mod-table"></table></div>
+      </div>
+      <div class="card">
         <h2>Key Characteristics of hepatotoxicants</h2>
         <p class="hint">Significant Reactome pathways per Key Characteristic (Rusyn 2021; pathway mapping Tsai 2025). Click a row to list its terms.</p>
         <div class="legend"><span><i style="background:var(--m-ora)"></i>ORA</span><span><i style="background:var(--m-gsea)"></i>GSEA</span><span><i style="background:var(--m-dif)"></i>Diffusion</span></div>
@@ -623,6 +629,24 @@ $("#p-export").onclick = () => downloadCSV(`${fileBase}_proximity.csv`, $("#p-ta
   [["drugbank_id", d => d.drug], ["drug", d => d.name], ["dilirank", d => d.dili], ["n_targets", d => d.n_targets],
    ["rwr_score", d => d.score], ["z", d => d.z], ["p", d => d.p], ["reached_by_diffusion", d => d.reached]]);
 $("#p-count").textContent = `${D.prox.length} of ${D.prox.length} drugs`;
+
+// ---- toxic PPI modules ----------------------------------------------------------
+{ const M = D.module_test;
+  $("#mod-hint").innerHTML = `Does the diffusion reach the toxic modules more than chance? A module is toxic when the ${M.n_prot} proteins that neighbour the curated GO layer are over-represented in it. One-sided Fisher over all ${M.n_modules} PPI modules.`;
+  $("#mod-stat").innerHTML = [["Toxic modules reached", `${M.n_toxic_touched} of ${M.n_toxic}`],
+    ["Expected by chance", M.expected], ["Modules reached in all", `${M.n_touched} of ${M.n_modules}`],
+    ["Odds ratio", M.odds_ratio], ["p", fmtP(M.p)]].map(([k, v]) =>
+      `<div class="stat"><b>${k}</b><div>${v}</div></div>`).join("");
+  const renderMods = sortable($("#mod-table"), () => D.modules, [
+    {k:"id", n:"Module", v:m => m.id, h:m => esc(m.id.replace(/^mod_/, ""))},
+    {k:"t", n:"Reached", v:m => m.touched ? 0 : 1,
+     h:m => m.touched ? '<span class="pill">yes</span>' : '<span class="small muted">no</span>'},
+    {k:"np", n:"Proteins in subnetwork", v:m => -m.proteins.length, h:m => m.proteins.length, cls:"num"},
+    {k:"sz", n:"Module size", v:m => -m.size, h:m => m.size, cls:"num"}
+  ], m => { if (!m.proteins.length) return;              // nothing to show in the network
+    show("network"); pathSet = new Set(m.proteins); pathEdges = new Set();
+    initNetwork(); styleNetwork(); net.fit({nodes: m.proteins, animation: true}); inspect(m.proteins[0]); });
+  renderMods(); }
 
 $("#dili").innerHTML = `<table><thead><tr><th>DILIrank class</th><th>Reached</th><th>Network</th><th>p</th></tr></thead><tbody>${D.dili.map(x =>
   `<tr><td>${diliPill(x.class)}</td><td class="num">${x.k} / ${x.n}</td><td class="num">${x.K} / ${x.N}</td><td class="num">${fmtP(x.p)}</td></tr>`).join("")}</tbody></table>`;

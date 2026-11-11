@@ -23,3 +23,19 @@ test_that("network_proximity: the walk conserves the mass and the null removes t
     deg <- igraph::degree(g)[r$drug]
     expect_gt(abs(cor(r$score, log(deg))), abs(cor(r$z, log(deg))))
 })
+
+test_that("toxic_modules: only GO-neighbouring proteins drive the call", {
+    set.seed(7)
+    g <- igraph::make_empty_graph(n = 0, directed = FALSE)
+    prot <- paste0("P", 1:60); go <- paste0("GO:", 1:3)
+    g <- igraph::add_vertices(g, 63, name = c(prot, go), type = rep(c("protein", "GO"), c(60, 3)))
+    # only the first 20 proteins neighbour a GO node
+    g <- igraph::add_edges(g, c(rbind(prot[1:20], rep(go, length.out = 20))))
+    # module A is built from those 20, module B from the rest
+    mods <- data.frame(module = rep(c("A", "B"), c(20, 40)), molecule = prot)
+
+    t <- toxic_modules(g, mods)
+    expect_equal(attr(t, "n_prot"), 20)
+    expect_equal(attr(t, "toxic"), "A")           # A is pure, B holds none
+    expect_lt(t$p.value[t$module == "A"], t$p.value[t$module == "B"])
+})

@@ -105,3 +105,47 @@ module_overrepresentation <- function(route_result, toxic_modules,
         toxic_touched   = sort(toxic_touched)
     )
 }
+
+#' Toxic PPI modules of a network
+#'
+#' Rebuilds the list of PPI modules over-represented in hepatotoxicity-linked
+#' proteins, the definition used by the benchmark of the manuscript. A protein
+#' counts as hepatotoxicity-linked when it neighbours at least one GO node of
+#' the network, the GO layer of \code{liver_1.8_network} being 127 curated
+#' hepatotoxicity terms by design. A module is toxic when those proteins are
+#' over-represented in it (one-sided Fisher, Benjamini-Hochberg FDR).
+#'
+#' On \code{liver_1.8_network} and \code{module_ppi_M1_20231211} this returns
+#' 22 toxic modules out of 305, from 4331 hepatotoxicity-linked proteins.
+#'
+#' @param network igraph of the whole network.
+#' @param modules Data frame with columns \code{module} and \code{molecule}.
+#'   Defaults to \code{module_ppi_M1_20231211}.
+#' @param qval FDR cutoff. Default 0.05.
+#'
+#' @return The full table (module, k, n, K, N, p.value, padj), with the retained
+#'   module ids in the \code{"toxic"} attribute and the number of
+#'   hepatotoxicity-linked proteins in \code{"n_prot"}.
+#' @export
+toxic_modules <- function(network, modules = NULL, qval = 0.05) {
+    stopifnot(is(network, "igraph"))
+    if (is.null(modules)) {
+        env <- new.env()
+        utils::data("module_ppi_M1_20231211", package = "CENetwork", envir = env)
+        modules <- env[["module_ppi_M1_20231211"]]
+    }
+    go <- igraph::V(network)$name[igraph::V(network)$type == "GO"]
+    nb <- unique(unlist(igraph::adjacent_vertices(network, go)))
+    prot <- unique(igraph::V(network)$name[nb][igraph::V(network)$type[nb] == "protein"])
+
+    k <- tapply(modules$molecule %in% prot, modules$module, sum)
+    n <- tapply(modules$molecule, modules$module, length)
+    K <- sum(k); N <- sum(n)
+    p <- vapply(seq_along(k), function(i) stats::fisher.test(
+        make_contingency(k = k[i], K = K, n = n[i], N = N), alternative = "greater")$p.value, 0)
+    res <- data.frame(module = names(k), k = as.integer(k), n = as.integer(n),
+                      K = K, N = N, p.value = p, padj = stats::p.adjust(p, "fdr"),
+                      row.names = NULL, stringsAsFactors = FALSE)
+    res <- res[order(res$p.value), ]
+    structure(res, toxic = res$module[res$padj < qval], n_prot = length(prot))
+}
