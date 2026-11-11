@@ -104,7 +104,14 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
         p <- stats::fisher.test(matrix(c(k, n - k, K - k, N - K - n + k), 2), alternative = "greater")$p.value
         list(class = cl, k = k, n = n, K = K, N = N, p = p) })
 
+    # Meta-score radar: within-layer over-representation of hepatotoxicity categories
+    radar <- res_report$radar_plots_data$interest
+    radar <- data.frame(name = radar$name, k = radar$ki_length, n = radar$ni_length,
+                        K = radar$Ki_length, N = radar$Ni_length,
+                        p = radar$p.value, padj = radar$padj, stringsAsFactors = FALSE)
+
     data <- list(
+        radar = radar,
         params = params, padj_cut = padj_cut,
         counts = list(de = sum(genes$de),seeds = sum(nodes$seed & nodes$type == "gene"),
                       nodes = nrow(nodes), edges = nrow(edges)),

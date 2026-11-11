@@ -9,6 +9,14 @@
   methods, network explorer with seed-to-term path tracing and curated-list
   highlighting, reached drugs with DILIrank labels (exploratory signal),
   signature volcano, CSV exports, light/dark theme, deep links (`#network`).
+- Overview carries the meta-score radar of the old Quarto dashboard (per-layer
+  over-representation of hepatotoxicity-linked nodes), and the Hypotheses view a
+  dot plot of the filtered terms (one dot per calling method) beside the table.
+- Fix in `report()`: the radar tested each category against its own layer while
+  counting the reached nodes of the whole subnetwork, so k/n and K/N came from
+  different populations and the "Pathway"/"Side effect" spokes were meaningless.
+  The test is now within-layer. `GO` (always 100 % of a GO-only category) was
+  dropped from the GOTox set.
 - New dataset `hepatotox_kc`: Reactome pathway → Key Characteristic mapping
   (Tsai et al. 2025).
 - Example: `data-raw/dashboard_apap.R` (acetaminophen, liver_1.8).

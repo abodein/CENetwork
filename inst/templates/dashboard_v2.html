@@ -8,36 +8,37 @@
 <style>
 /* AD Lab tokens (adlab-brand skill, adlab-tokens.css) — light reference + dark */
 :root{
-  --adlab-primary:#1A468F;--adlab-primary-soft:#9DD3E4;--adlab-ink:#333333;--adlab-paper:#ffffff;--adlab-on-primary:#ffffff;
+  --adlab-primary:#1f2933;--adlab-primary-soft:#9DD3E4;--adlab-ink:#333333;--adlab-paper:#ffffff;--adlab-on-primary:#ffffff;
   --adlab-rule:#DEDEDF;--adlab-mute:#a9a9a9;--adlab-link:#026dba;--adlab-link-hover:#33a4f5;--adlab-tint:#e0f3ff;
   --adlab-accent-1:#6B5FAC;--adlab-accent-1-bg:#ECEBF4;--adlab-accent-2:#21A3BF;--adlab-accent-2-bg:#EBF8FB;
   --adlab-accent-3:#DC3030;--adlab-accent-3-bg:#FBE9E9;--adlab-accent-4:#5D9FFF;--adlab-accent-4-bg:#E7F1FF;
   --adlab-accent-5:#AF30AB;--adlab-accent-5-bg:#FCF2FC;--adlab-code-fg:#92278F;--adlab-code-bg:#FCF2FC;
   --adlab-font-sans:"DejaVu Sans","Helvetica Neue",Arial,sans-serif;--adlab-font-mono:Consolas,"DejaVu Sans Mono",SFMono-Regular,monospace;
-  --adlab-canvas:radial-gradient(900px 620px at 6% 0%,rgba(93,159,255,.24),transparent 70%),radial-gradient(820px 620px at 96% 6%,rgba(107,95,172,.20),transparent 70%),radial-gradient(1000px 720px at 55% 105%,rgba(33,163,191,.16),transparent 70%),#edf1f8;
-  --adlab-glass:rgba(255,255,255,.58);--adlab-glass-read:rgba(255,255,255,.70);--adlab-glass-strong:rgba(255,255,255,.80);
-  --adlab-glass-edge:rgba(255,255,255,.90);--adlab-glass-line:rgba(26,70,143,.10);--adlab-focus:#ffffff;
-  --adlab-shadow:0 10px 34px rgba(26,70,143,.09),0 1px 2px rgba(26,70,143,.05);--adlab-shadow-focus:0 18px 44px rgba(26,70,143,.14),0 2px 4px rgba(26,70,143,.05);
-  --adlab-ink-soft:#5f6673;--adlab-glass-blur:blur(22px) saturate(150%);
-  --adlab-radius-lg:22px;--adlab-radius-md:14px;--adlab-radius-sm:10px;--adlab-radius-pill:999px;
+  --adlab-canvas:#eef0f3;
+  --adlab-glass:#ffffff;--adlab-glass-read:#ffffff;--adlab-glass-strong:#f4f6f8;
+  --adlab-glass-edge:#d4d8de;--adlab-glass-line:#eceef1;--adlab-focus:#ffffff;
+  --adlab-shadow:0 1px 2px rgba(0,0,0,.06);--adlab-shadow-focus:0 2px 8px rgba(0,0,0,.10);
+  --adlab-ink-soft:#5a6069;--adlab-glass-blur:none;
+  --adlab-radius-lg:8px;--adlab-radius-md:6px;--adlab-radius-sm:4px;--adlab-radius-pill:999px;
   /* method colours: ORA violet, GSEA teal, diffusion lab blue */
-  --m-ora:var(--adlab-accent-1);--m-gsea:var(--adlab-accent-2);--m-dif:var(--adlab-primary);
+  --m-ora:#8a4fbd;--m-gsea:#00897b;--m-dif:#0b63c5;
 }
 :root[data-theme="dark"]{
-  --adlab-primary:#6E9FE0;--adlab-ink:#e8eaed;--adlab-paper:#14181d;--adlab-on-primary:#0d1117;--adlab-rule:#2b323c;--adlab-mute:#8a93a0;
+  --adlab-primary:#e8eaed;--adlab-ink:#e8eaed;--adlab-paper:#14181d;--adlab-on-primary:#0d1117;--adlab-rule:#2b323c;--adlab-mute:#8a93a0;
   --adlab-link:#58b4ff;--adlab-link-hover:#9ad2ff;--adlab-tint:#1e2937;
   --adlab-accent-1:#9A8FD8;--adlab-accent-1-bg:#23202e;--adlab-accent-2:#4FC3DC;--adlab-accent-2-bg:#142a30;
   --adlab-accent-3:#FF6B6B;--adlab-accent-3-bg:#2e1b1b;--adlab-accent-4:#7FB3FF;--adlab-accent-4-bg:#16233a;
   --adlab-accent-5:#D96FD5;--adlab-accent-5-bg:#2c1a2c;--adlab-code-fg:#D98FD6;--adlab-code-bg:#241d24;
-  --adlab-canvas:radial-gradient(900px 620px at 6% 0%,rgba(110,159,224,.16),transparent 70%),radial-gradient(820px 620px at 96% 6%,rgba(154,143,216,.14),transparent 70%),radial-gradient(1000px 720px at 55% 105%,rgba(79,195,220,.10),transparent 70%),#0f1318;
-  --adlab-glass:rgba(29,35,43,.62);--adlab-glass-read:rgba(29,35,43,.78);--adlab-glass-strong:rgba(40,47,57,.85);
-  --adlab-glass-edge:rgba(255,255,255,.08);--adlab-glass-line:rgba(255,255,255,.08);--adlab-focus:#1b2129;
-  --adlab-shadow:0 10px 34px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--adlab-shadow-focus:0 18px 44px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);
-  --adlab-ink-soft:#a3abb6;
+  --adlab-canvas:#0f1318;
+  --adlab-glass:#1b2129;--adlab-glass-read:#1b2129;--adlab-glass-strong:#262d37;
+  --adlab-glass-edge:#333b46;--adlab-glass-line:#2b323c;--adlab-focus:#1b2129;
+  --adlab-shadow:0 1px 2px rgba(0,0,0,.4);--adlab-shadow-focus:0 2px 8px rgba(0,0,0,.5);
+  --adlab-ink-soft:#aab2bd;
+  --m-ora:#c08ae8;--m-gsea:#4cc9b8;--m-dif:#5ea8ff;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--adlab-canvas);background-attachment:fixed;color:var(--adlab-ink);font:14px/1.45 var(--adlab-font-sans)}
+body{background:var(--adlab-canvas);color:var(--adlab-ink);font:14px/1.45 var(--adlab-font-sans)}
 a{color:var(--adlab-link)}a:hover{color:var(--adlab-link-hover)}
 button,select,input{font:inherit;color:inherit}
 .wrap{max-width:1500px;margin:0 auto;padding:18px 20px 40px}
@@ -45,11 +46,11 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-b
 header.top h1{margin:0;font-size:22px;color:var(--adlab-primary)}
 header.top .sub{color:var(--adlab-ink-soft);font-size:12.5px}
 .grow{flex:1}
-.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:var(--adlab-radius-pill);background:var(--adlab-glass);border:1px solid var(--adlab-glass-edge);box-shadow:var(--adlab-shadow);backdrop-filter:var(--adlab-glass-blur);-webkit-backdrop-filter:var(--adlab-glass-blur)}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:var(--adlab-radius-pill);background:var(--adlab-glass);border:1px solid var(--adlab-glass-edge);box-shadow:var(--adlab-shadow)}
 .tab{font-weight:600;font-size:13.5px;color:var(--adlab-ink-soft);background:none;border:0;border-radius:var(--adlab-radius-pill);padding:7px 16px;cursor:pointer}
 .tab:hover{color:var(--adlab-ink)}.tab[aria-selected="true"]{background:var(--adlab-primary);color:var(--adlab-on-primary)}
 .icon-btn{background:var(--adlab-glass-strong);border:1px solid var(--adlab-glass-edge);border-radius:var(--adlab-radius-pill);padding:6px 12px;cursor:pointer}
-.card{background:var(--adlab-glass);border:1px solid var(--adlab-glass-edge);border-radius:var(--adlab-radius-lg);box-shadow:var(--adlab-shadow);backdrop-filter:var(--adlab-glass-blur);-webkit-backdrop-filter:var(--adlab-glass-blur);padding:16px 20px;min-width:0}
+.card{background:var(--adlab-glass);border:1px solid var(--adlab-glass-edge);border-radius:var(--adlab-radius-lg);box-shadow:var(--adlab-shadow);padding:16px 20px;min-width:0}
 .card.read{background:var(--adlab-glass-read)}
 /* no blur behind canvases: backdrop-filter breaks their compositing */
 .card.canvas{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--adlab-glass-strong)}.card.focus{background:var(--adlab-focus);box-shadow:var(--adlab-shadow-focus)}
@@ -77,7 +78,7 @@ header.top .sub{color:var(--adlab-ink-soft);font-size:12.5px}
 .bar{height:7px;border-radius:4px;min-width:2px}
 .bar-lab{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--adlab-ink-soft)}
 /* tables */
-.tbl-wrap{overflow:auto;max-height:calc(100vh - 260px);border-radius:var(--adlab-radius-sm)}
+.tbl-wrap{overflow:auto;max-height:calc(100vh - 520px);min-height:260px;border-radius:var(--adlab-radius-sm)}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th{position:sticky;top:0;background:var(--adlab-focus);text-align:left;font-weight:600;color:var(--adlab-ink-soft);font-size:12px;padding:8px;border-bottom:1px solid var(--adlab-rule);cursor:pointer;white-space:nowrap;user-select:none}
 th[data-sort]:after{content:" ↕";color:var(--adlab-mute)}th.asc:after{content:" ↑";color:var(--adlab-primary)}th.desc:after{content:" ↓";color:var(--adlab-primary)}
@@ -136,12 +137,20 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
 <section class="view" id="v-overview">
   <div class="kpis" id="kpis"></div>
   <div class="grid g-over">
-    <div class="card focus">
+    <div class="card">
       <h2>Candidate mechanisms</h2>
       <p class="hint">Terms called by at least two methods first, then diffusion-specific terms. Click a term to open its evidence.</p>
       <div class="list-hyp" id="hyp-list"></div>
     </div>
     <div class="grid" style="align-content:start">
+      <div class="card focus">
+        <h2>Hepatotoxicity profile <span class="pill">meta-score</span></h2>
+        <p class="hint">Per layer, over-representation of hepatotoxicity-linked nodes among the nodes the diffusion reached (one-sided Fisher vs. the whole layer). Outside the dashed ring = adjusted p &lt; 0.05.</p>
+        <div class="g-2" style="display:grid;gap:4px;align-items:center">
+          <svg id="radar" viewBox="0 0 420 340" style="width:100%;height:auto"></svg>
+          <div id="radar-table" class="small"></div>
+        </div>
+      </div>
       <div class="card">
         <h2>Key Characteristics of hepatotoxicants</h2>
         <p class="hint">Significant Reactome pathways per Key Characteristic (Rusyn 2021; pathway mapping Tsai 2025). Click a row to list its terms.</p>
@@ -193,7 +202,13 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
         <button class="btn ghost" id="t-export">Export CSV</button>
       </div>
       <div class="small muted" id="t-count" style="margin-bottom:6px"></div>
-      <div class="tbl-wrap"><table id="t-table"></table></div>
+      <div id="t-plot-box">
+        <div class="legend"><span><i style="background:var(--m-ora)"></i>ORA</span><span><i style="background:var(--m-gsea)"></i>GSEA</span><span><i style="background:var(--m-dif)"></i>Diffusion</span>
+          <span class="muted">dot size = fold enrichment / |NES| / z · hover for values · click to open</span>
+          <button class="chip" id="t-plot-toggle" aria-pressed="true" style="margin-left:auto">Hide plot</button></div>
+        <svg id="t-plot" style="width:100%;height:auto"></svg>
+      </div>
+      <div class="tbl-wrap" id="t-tbl-wrap"><table id="t-table"></table></div>
     </div>
     <div class="card focus side" id="t-detail"><div class="empty">Select a term to see the evidence from each method.</div></div>
   </div>
@@ -259,14 +274,16 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
 <script>
 const D = /*__DATA__*/;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const css = v => v.startsWith("#") ? v : getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const cvar = v => v.startsWith("#") ? v : `var(${v})`;   // TYPES hold literal hex, METHODS hold tokens
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtP = p => p == null ? "—" : p < 1e-3 ? p.toExponential(1) : p.toFixed(3);
 const fmt = (x, d = 2) => x == null ? "—" : (+x).toFixed(d);
 const CUT = D.padj_cut;
 const METHODS = [{k:"ora", n:"ORA", c:"--m-ora"}, {k:"gsea", n:"GSEA", c:"--m-gsea"}, {k:"dif", n:"Diffusion", c:"--m-dif"}];
-const TYPES = {"gene":["Gene","--adlab-accent-2"],"protein":["Protein","--adlab-ink-soft"],"GO":["GO term","--adlab-accent-1"],
-  "pathway":["Reactome pathway","--adlab-primary"],"drug/compound":["Drug","--adlab-accent-5"],"side_effect":["Side effect","--adlab-accent-3"]};
+// Original CENetwork layer palette (grey GO darkened to #8a8a8a for contrast)
+const TYPES = {"gene":["Gene","#5aa9cf"],"protein":["Protein","#ff8c00"],"GO":["GO term","#8a8a8a"],
+  "pathway":["Reactome pathway","#2f9ec2"],"drug/compound":["Drug","#ff00b4"],"side_effect":["Side effect","#8aa81e"]};
 const KC_SHORT = {"ACTIVATES STRESS SIGNALING PATHWAYS":"Stress signalling","ALTERS CELL PROLIFERATION AND CELL DEATH":"Proliferation / cell death",
   "CAUSES CHOLESTASIS":"Cholestasis","CAUSES INFLAMMATION":"Inflammation","CAUSES LIVER FIBROSIS":"Fibrosis","CAUSES MITOCHONDRIAL DYSFUNCTION":"Mitochondrial dysfunction",
   "DISRUPTS CELLULAR CYTOSKELETON":"Cytoskeleton","DISRUPTS LIPID AND PROTEIN METABOLISM OR CAUSES DYSLIPIDEMIA":"Lipid / protein metabolism",
@@ -296,7 +313,7 @@ function show(v) {
   if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
 }
 $("#tabs").onclick = e => e.target.dataset.v && show(e.target.dataset.v);
-function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("cen-theme", t); } catch (e) {} if (net) styleNetwork(); drawVolcano(); }
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("cen-theme", t); } catch (e) {} if (net) styleNetwork(); drawVolcano(); drawRadar(); drawTermPlot(); }
 $("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 let savedTheme = null; try { savedTheme = localStorage.getItem("cen-theme"); } catch (e) {}
 document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -348,6 +365,41 @@ $("#hyp-list").innerHTML = `<h3 class="small muted" style="margin:4px 10px">Supp
 $("#more-agreed") && ($("#more-agreed").onclick = e => { e.preventDefault(); $("#t-support").value = "2"; $("#t-kc").value = ""; renderTerms(); show("terms"); });
 $("#hyp-list").onclick = e => { const h = e.target.closest(".hyp"); if (h) openTerm(h.dataset.id); };
 
+// Meta-score radar: -10*log10(padj), capped, one spoke per category.
+const RADAR_LABEL = {"Gene_GOTox":"Genes","Protein_GOTox":"Proteins","Pathway_GOTox":"Pathways","Drug_GOTox":"Drugs",
+  "Side_effect_GOTox":"Side effects","Gene_SELiver":"Genes","Protein_SELiver":"Proteins","Pathway_SELiver":"Pathways",
+  "Drug_SELiver":"Drugs","Side_effect_SELiver":"Side effects","GO_SELiver":"GO terms",
+  "drugs with Less DILI":"Less-DILI","drugs with Ambigous DILI":"Ambiguous","drugs with Most DILI":"Most-DILI",
+  "drugs with DILI":"Any DILI","Pathways with DILI targets":"Pathways w/ DILI targets"};
+const RADAR_SETS = [
+  {key: "GOTox", title: "Linked to a curated hepatotoxicity GO term", pick: r => /_GOTox$/.test(r.name)},
+  {key: "SELiver", title: "Linked to a liver side effect", pick: r => /_SELiver$/.test(r.name)},
+  {key: "DILI", title: "DILIrank-labelled drugs and their pathways", pick: r => /DILI/.test(r.name)}];
+const RADAR_CAP = 30, RADAR_SIG = -10 * Math.log10(CUT);
+function drawRadar() {
+  const set = RADAR_SETS[+($("#radar-set")?.value ?? 0)];
+  const rows = D.radar.filter(set.pick);
+  const W = 420, H = 340, cx = W / 2, cy = H / 2 + 6, R = 108;
+  const val = r => Math.min(RADAR_CAP, r.padj > 0 ? -10 * Math.log10(r.padj) : RADAR_CAP);
+  const at = (i, v) => { const a = -Math.PI / 2 + 2 * Math.PI * i / rows.length, rr = R * v / RADAR_CAP;
+    return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
+  const ring = v => rows.map((_, i) => at(i, v).map(x => x.toFixed(1)).join(",")).join(" ");
+  const line = css("--adlab-rule"), m = css("--m-dif"), red = css("--adlab-accent-3");
+  $("#radar").innerHTML = `
+    ${[RADAR_CAP / 3, 2 * RADAR_CAP / 3, RADAR_CAP].map(v => `<polygon points="${ring(v)}" fill="none" stroke="${line}"/>`).join("")}
+    ${rows.map((_, i) => { const [x, y] = at(i, RADAR_CAP); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${line}"/>`; }).join("")}
+    <polygon points="${ring(RADAR_SIG)}" fill="none" stroke="${red}" stroke-dasharray="4 3"/>
+    <polygon points="${rows.map((r, i) => at(i, val(r)).map(x => x.toFixed(1)).join(",")).join(" ")}" fill="${m}" fill-opacity=".22" stroke="${m}" stroke-width="2"/>
+    ${rows.map((r, i) => { const [x, y] = at(i, val(r)); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="${m}"/>`; }).join("")}
+    ${rows.map((r, i) => { const [x, y] = at(i, RADAR_CAP * 1.22); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${Math.abs(x - cx) < 12 ? "middle" : x > cx ? "start" : "end"}">${esc(RADAR_LABEL[r.name] || r.name)}</text>`; }).join("")}`;
+  $("#radar-table").innerHTML = `<select id="radar-set" style="margin-bottom:8px;width:100%">${RADAR_SETS.map((x, i) =>
+      `<option value="${i}" ${x.key === set.key ? "selected" : ""}>${x.title}</option>`).join("")}</select>` +
+    `<table>${rows.map(r => `<tr><td>${esc(RADAR_LABEL[r.name] || r.name)}</td><td class="num">${r.k} / ${r.n}</td>
+      <td class="num ${r.padj < CUT ? "" : "ns"}">${fmtP(r.padj)}</td></tr>`).join("")}</table>
+    <div class="muted" style="margin-top:6px">reached / reached in layer · adjusted p</div>`;
+  $("#radar-set").onchange = drawRadar;
+}
+
 const kcCount = (kc, m) => D.terms.filter(t => t.sig[m] && t.kc.includes(kc)).length;
 const kcMax = Math.max(1, ...D.kc.flatMap(k => METHODS.map(m => kcCount(k, m.k))));
 $("#kc-profile").innerHTML = D.kc.map(k => `<div class="kc-row" data-kc="${esc(k)}" title="${esc(k)} — ${D.kc_background[k] || 0} pathways in the network">
@@ -381,7 +433,38 @@ const renderTermTable = sortable($("#t-table"), termRows, [
   {k:"dif", n:"Diffusion adj. p", v:t => t.dif_padj, h:t => cell(t.dif_padj, t.dif_score, t.sig.dif, "z"), cls:"num"},
   {k:"support", n:"Support", v:t => -t.support, h:dots}
 ], t => openTerm(t.id, false), () => selTerm, "support");
-function renderTerms() { renderTermTable(); $("#t-count").textContent = `${$("#t-table")._rows.length} of ${D.terms.length} terms`; }
+// Dot plot of the filtered terms: one row per term, one dot per calling method.
+const TOP_N = 18;
+function drawTermPlot() {
+  const rows = ($("#t-table")._rows || []).slice()
+    .sort((a, b) => (b.support - a.support) || (best(a) - best(b))).slice(0, TOP_N);
+  const svg = $("#t-plot");
+  if (!rows.length) { svg.innerHTML = ""; svg.setAttribute("viewBox", "0 0 100 10"); return; }
+  const W = 900, rowH = 24, m = {l: 330, r: 56, t: 26, b: 34}, H = m.t + rows.length * rowH + m.b;
+  const maxX = Math.max(2, ...rows.flatMap(t => METHODS.filter(x => t.sig[x.k]).map(x => -Math.log10(Math.max(t[x.k + "_padj"], 1e-300)))));
+  const X = v => m.l + Math.min(v, maxX) / maxX * (W - m.l - m.r);
+  const Y = i => m.t + i * rowH + rowH / 2;
+  const sz = (k, t) => { const v = Math.abs(t[k + "_score"] ?? 1);
+    return 3 + 4 * Math.min(1, k === "dif" ? v / 10 : k === "gsea" ? v / 3 : v / 6); };
+  const line = css("--adlab-rule"), ink = css("--adlab-ink-soft");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `
+    ${[0, .25, .5, .75, 1].map(f => `<line x1="${X(f * maxX)}" x2="${X(f * maxX)}" y1="${m.t - 6}" y2="${H - m.b + 4}" stroke="${line}"/>
+      <text x="${X(f * maxX)}" y="${H - m.b + 18}" text-anchor="middle">${(f * maxX).toFixed(0)}</text>`).join("")}
+    <line x1="${X(-Math.log10(CUT))}" x2="${X(-Math.log10(CUT))}" y1="${m.t - 6}" y2="${H - m.b + 4}" stroke="${css("--adlab-accent-3")}" stroke-dasharray="4 3"/>
+    <text x="${(W + m.l) / 2}" y="${H - 6}" text-anchor="middle">−log10 adjusted p</text>
+    ${rows.map((t, i) => `<g data-id="${esc(t.id)}" style="cursor:pointer">
+      <rect x="0" y="${Y(i) - rowH / 2}" width="${W}" height="${rowH}" fill="transparent"/>
+      <text x="${m.l - 10}" y="${Y(i) + 4}" text-anchor="end" fill="${ink}">${esc(t.name.length > 46 ? t.name.slice(0, 44) + "…" : t.name)}</text>
+      ${METHODS.filter(x => t.sig[x.k]).map(x => `<circle cx="${X(-Math.log10(Math.max(t[x.k + "_padj"], 1e-300))).toFixed(1)}" cy="${Y(i)}" r="${sz(x.k, t).toFixed(1)}" fill="var(${x.c})" fill-opacity=".85">
+        <title>${x.n} — adj. p ${fmtP(t[x.k + "_padj"])}, ${x.k === "ora" ? "FE" : x.k === "gsea" ? "NES" : "z"} ${fmt(t[x.k + "_score"])}</title></circle>`).join("")}
+    </g>`).join("")}`;
+}
+$("#t-plot").addEventListener("click", e => { const g = e.target.closest("g[data-id]"); if (g) openTerm(g.dataset.id, false); });
+$("#t-plot-toggle").onclick = e => { const on = e.target.getAttribute("aria-pressed") === "true";
+  e.target.setAttribute("aria-pressed", !on); e.target.textContent = on ? "Show plot" : "Hide plot";
+  $("#t-plot").style.display = on ? "none" : ""; if (!on) drawTermPlot(); };
+function renderTerms() { renderTermTable(); drawTermPlot(); $("#t-count").textContent = `${$("#t-table")._rows.length} of ${D.terms.length} terms (plot: top ${Math.min(TOP_N, $("#t-table")._rows.length)} by agreement)`; }
 ["#t-search", "#t-onto", "#t-kc", "#t-support"].forEach(s => $(s).addEventListener("input", renderTerms));
 $("#t-export").onclick = () => downloadCSV(`${fileBase}_terms.csv`, $("#t-table")._rows, [["ID", t => t.id], ["term", t => t.name], ["ontology", t => t.ontology],
   ["key_characteristics", t => t.kc.join("; ")], ["ora_padj", t => t.ora_padj], ["ora_fold_enrichment", t => t.ora_score], ["gsea_padj", t => t.gsea_padj],
@@ -411,7 +494,7 @@ function openTerm(id, jump = true) {
 let net = null, nodesDS, edgesDS, hidden = new Set(), selNode = null, pathSet = null;
 $("#node-names").innerHTML = D.nodes.map(n => `<option value="${esc(n.label)}">${esc(TYPES[n.type]?.[0] || n.type)}</option>`).join("");
 $("#layers").innerHTML = Object.entries(TYPES).filter(([t]) => D.nodes.some(n => n.type === t)).map(([t, [n, c]]) =>
-  `<label class="layer"><input type="checkbox" data-t="${t}" checked><i style="background:var(${c})"></i>${n}<span class="n">${D.nodes.filter(x => x.type === t).length}</span></label>`).join("");
+  `<label class="layer"><input type="checkbox" data-t="${t}" checked><i style="background:${cvar(c)}"></i>${n}<span class="n">${D.nodes.filter(x => x.type === t).length}</span></label>`).join("");
 function hlMatch(n, k) { return k === "seed" ? n.seed : k === "dili" ? /Most|Less/.test(n.dili || "") : k === "sig" ? !!termById.get(n.id)?.sig.dif : !!n[k]; }
 function nodeStyle(n) {
   const base = css(TYPES[n.type]?.[1] || "--adlab-mute"), hl = $("#hl-list").value, ink = css("--adlab-ink"), red = ink;
@@ -466,7 +549,7 @@ function inspect(id, traced) {
   const nb = adj.get(id).map(x => nodeById.get(x));
   const byType = Object.entries(TYPES).map(([k, [lab]]) => [lab, nb.filter(x => x.type === k)]).filter(x => x[1].length);
   const ps = seedPaths(id);
-  $("#inspector").innerHTML = `<div><span class="pill" style="background:color-mix(in srgb, var(${TYPES[n.type]?.[1] || "--adlab-mute"}) 22%, transparent)">${esc(TYPES[n.type]?.[0] || n.type)}</span>${n.seed ? ' <span class="pill">signature seed</span>' : ""}</div>
+  $("#inspector").innerHTML = `<div><span class="pill" style="background:color-mix(in srgb, ${cvar(TYPES[n.type]?.[1] || "--adlab-mute")} 22%, transparent)">${esc(TYPES[n.type]?.[0] || n.type)}</span>${n.seed ? ' <span class="pill">signature seed</span>' : ""}</div>
     <h2 style="margin-top:8px">${esc(n.label)}</h2><div class="small">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.id)}</a>` : esc(n.id)}</div>
     <dl class="kv"><dt>Degree</dt><dd>${n.degree}</dd>${n.visits ? `<dt>Diffusion visits</dt><dd>${n.visits}</dd>` : ""}${n.z != null ? `<dt>Permutation z</dt><dd>${fmt(n.z)}</dd>` : ""}
       ${n.dili ? `<dt>DILIrank</dt><dd>${esc(n.dili.replace(/^v/, ""))}</dd>` : ""}
@@ -563,7 +646,7 @@ $("#m-lists").innerHTML = `<dt>Key Characteristics</dt><dd>11 Key Characteristic
   <dt>DILI labels</dt><dd>DILIrank (FDA) classes carried by drug nodes.</dd>`;
 
 // ---- init ---------------------------------------------------------------------
-renderTerms(); renderDrugs(); renderGenes(); drawVolcano();
+renderTerms(); renderDrugs(); renderGenes(); drawVolcano(); drawRadar();
 const v0 = location.hash.slice(1);
 show(VIEWS.some(v => v[0] === v0) ? v0 : "overview");
 addEventListener("hashchange", () => VIEWS.some(v => "#" + v[0] === location.hash) && show(location.hash.slice(1)));

@@ -240,42 +240,34 @@ report <- function(x, complete_network = NULL){
     # do ORA
     # get stats
 
-    stat_enrich_interest <- tribble(
-        ~name, ~ki, ~Ki, ~ni, ~Ni,
-        # gene, ki = GOTOX gene in diff, Ki = GOTOX gene in network, ni = taille diff, Ni = taille network. ## ni and Ni could be length gene in diff/network
-        "Gene_GOTox", intersect(gotox_mapping[["gene"]], va$name), va_complete %>% filter(type == "gene") %>% pull(name), va$name, va_complete$name,
-        # proteins, ki = GOTOX prot in diff, Ki = GOTOX prot in network, ni = taille diff, Ni = taille network
-        "Protein_GOTox",  intersect(gotox_mapping[["protein"]], va$name), va_complete %>% filter(type == "protein") %>% pull(name), va$name, va_complete$name,
-        # pathway, pathway linked to GOTOX protein, pathway in networks
-        "Pathway_GOTox",  intersect(gotox_mapping[["pathway"]], va$name), va_complete %>% filter(type == "pathway") %>% pull(name), va$name, va_complete$name,
-        # drug, drug linked to GOTOX protein, drug in networks
-        "Drug_GOTox", intersect(gotox_mapping[["drug"]], va$name), va_complete %>% filter(type == "drug/compound") %>% pull(name), va$name, va_complete$name,
-        # side effect, SE linked to drugs linked to GOTOX protein, SE in networks
-        "Side_effect_GOTox", intersect(gotox_mapping[["side_effect"]], va$name), va_complete %>% filter(type == "side_effect") %>% pull(name), va$name, va_complete$name,
-        # GOTOX
-        "GO", intersect(gotox_mapping[["GO"]], va$name),va_complete %>% filter(type == "GO") %>% pull(name), va$name, va_complete$name,
-
-        ## SELiver
-        # gene, gene connected to ... to SE_liver, gene in network
-        "Gene_SELiver", intersect(liver_SE_mapping[["gene"]], va$name), va_complete %>% filter(type == "gene") %>% pull(name),  va$name, va_complete$name,
-        # proteins, GOTOX protein in network, protein in network
-        "Protein_SELiver",  intersect(liver_SE_mapping[["protein"]], va$name), va_complete %>% filter(type == "protein") %>% pull(name),  va$name, va_complete$name,
-        # pathway, pathway linked to GOTOX protein, pathway in networks
-        "Pathway_SELiver",  intersect(liver_SE_mapping[["pathway"]], va$name), va_complete %>% filter(type == "pathway") %>% pull(name), va$name, va_complete$name,
-        # drug, drug linked to GOTOX protein, drug in networks
-        "Drug_SELiver", intersect(liver_SE_mapping[["drug"]], va$name),va_complete %>% filter(type == "drug/compound") %>% pull(name), va$name, va_complete$name,
-        # side effect, SE linked to drugs linked to GOTOX protein, SE in networks
-        "Side_effect_SELiver", intersect(liver_SE_mapping[["side_effect"]], va$name),va_complete %>% filter(type == "side_effect") %>% pull(name), va$name, va_complete$name,
-        # GO
-        "GO_SELiver", intersect(liver_SE_mapping[["GO"]], va$name),va_complete %>% filter(type == "GO") %>% pull(name), va$name, va_complete$name,
-
-        # Toxic pathways: pathway that touch dili drugs
-        "drugs with Less DILI", filter(va, vDILIConcern == "vLess-DILI-Concern") %>% pull(name), filter(va_complete, vDILIConcern == "vLess-DILI-Concern") %>% pull(name), va$name, va_complete$name,
-        "drugs with Ambigous DILI", filter(va, vDILIConcern == "Ambiguous DILI-concern") %>% pull(name), filter(va_complete, vDILIConcern == "Ambiguous DILI-concern") %>% pull(name), va$name, va_complete$name,
-        "drugs with Most DILI", filter(va, vDILIConcern == "vMost-DILI-Concern") %>% pull(name), filter(va_complete, vDILIConcern == "vMost-DILI-Concern") %>% pull(name), va$name, va_complete$name,
-        "drugs with DILI", filter(va, vDILIConcern %in% c("vMost-DILI-Concern", "Ambiguous DILI-concern", "vMost-DILI-Concern")) %>% pull(name), filter(va_complete, vDILIConcern %in% c("vMost-DILI-Concern", "Ambiguous DILI-concern", "vMost-DILI-Concern")) %>% pull(name), va$name, va_complete$name,
-        "Pathways with DILI targets", intersect(va$name, filter(complete_edge_type, from_name %in% unique(filter(complete_edge_type, to_name %in% filter(va, vDILIConcern %in% c("vMost-DILI-Concern", "Ambiguous DILI-concern", "vMost-DILI-Concern"))$name)$from_name), to_type == "pathway") %>% pull(to_name) %>% unique), filter(complete_edge_type, from_name %in% unique(filter(complete_edge_type, to_name %in% filter(va, vDILIConcern %in% c("vMost-DILI-Concern", "Ambiguous DILI-concern", "vMost-DILI-Concern"))$name)$from_name), to_type == "pathway") %>% pull(to_name) %>% unique, va$name, va_complete$name
-    )
+    # Within-layer test (one-sided Fisher, see make_contingency()): among the
+    # reached nodes of a layer (n), are category nodes (k) over-represented
+    # compared with the whole layer of the network (K among N)? K used to be the
+    # whole layer and N the whole network, which tested layer composition.
+    dili_any <- c("vMost-DILI-Concern", "vLess-DILI-Concern", "Ambiguous DILI-concern")
+    dili_drugs <- va_complete %>% filter(vDILIConcern %in% dili_any) %>% pull(name)
+    dili_targets <- complete_edge_type %>% filter(to_name %in% dili_drugs) %>% pull(from_name) %>% unique()
+    categories <- list(
+        "Gene_GOTox" = gotox_mapping[["gene"]], "Protein_GOTox" = gotox_mapping[["protein"]],
+        "Pathway_GOTox" = gotox_mapping[["pathway"]], "Drug_GOTox" = gotox_mapping[["drug"]],
+        "Side_effect_GOTox" = gotox_mapping[["side_effect"]],
+        "Gene_SELiver" = liver_SE_mapping[["gene"]], "Protein_SELiver" = liver_SE_mapping[["protein"]],
+        "Pathway_SELiver" = liver_SE_mapping[["pathway"]], "Drug_SELiver" = liver_SE_mapping[["drug"]],
+        "Side_effect_SELiver" = liver_SE_mapping[["side_effect"]], "GO_SELiver" = liver_SE_mapping[["GO"]],
+        "drugs with Less DILI" = va_complete %>% filter(vDILIConcern == "vLess-DILI-Concern") %>% pull(name),
+        "drugs with Ambigous DILI" = va_complete %>% filter(vDILIConcern == "Ambiguous DILI-concern") %>% pull(name),
+        "drugs with Most DILI" = va_complete %>% filter(vDILIConcern == "vMost-DILI-Concern") %>% pull(name),
+        "drugs with DILI" = dili_drugs,
+        "Pathways with DILI targets" = complete_edge_type %>% filter(from_name %in% dili_targets, to_type == "pathway") %>% pull(to_name) %>% unique())
+    layer <- c(Gene = "gene", Protein = "protein", Pathway = "pathway", Drug = "drug/compound", drugs = "drug/compound",
+               Side = "side_effect", GO = "GO", Pathways = "pathway")[sub("[_ ].*", "", names(categories))]
+    stat_enrich_interest <- tibble::tibble(
+        name = names(categories),
+        ki = lapply(seq_along(categories), function(i) intersect(categories[[i]], va$name[va$type == layer[i]])),
+        Ki = lapply(seq_along(categories), function(i) intersect(categories[[i]], va_complete$name[va_complete$type == layer[i]])),
+        ni = lapply(layer, function(l) va$name[va$type == l]),
+        Ni = lapply(layer, function(l) va_complete$name[va_complete$type == l]))
+    stopifnot(!anyNA(layer))
 
     ORA_value <- stat_enrich_interest %>%
         #proportion
