@@ -227,6 +227,16 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
     </div>
     <div class="grid" style="align-content:start">
       <div class="card focus side" id="d-detail"><div class="empty">Select a drug to see its targets and side effects.</div></div>
+      <div class="card read">
+        <h2>Network proximity screen</h2>
+        <p class="hint">Every drug of the network, not only the ones the diffusion reached. <b>z</b> compares the RWR score of its protein targets with random target sets matched on layer and degree (Guney et al. 2016, with the walk in place of the shortest path). High z = closer to the signature than chance.</p>
+        <div class="filters"><input type="search" id="p-search" placeholder="Search drug…">
+          <select id="p-dili"><option value="">All DILI labels</option><option value="vMost-DILI-Concern">Most-DILI</option><option value="vLess-DILI-Concern">Less-DILI</option><option value="Ambiguous DILI-concern">Ambiguous</option><option value="vNo-DILI-Concern">No-DILI</option></select>
+          <label class="layer"><input type="checkbox" id="p-reached"> Reached by diffusion only</label>
+          <button class="btn ghost" id="p-export">Export CSV</button></div>
+        <div class="small muted" id="p-count" style="margin-bottom:6px"></div>
+        <div class="tbl-wrap" style="max-height:420px"><table id="p-table"></table></div>
+      </div>
       <div class="card">
         <h2>DILI label signal <span class="pill">exploratory</span></h2>
         <p class="hint">Over-representation of DILIrank classes among reached drugs vs. all drugs of the network (one-sided Fisher test).</p>
@@ -580,6 +590,7 @@ const renderDrugs = sortable($("#d-table"), drugRows, [
   {k:"dili", n:"DILIrank", v:d => d.vDILIConcern || "~", h:d => diliPill(d.vDILIConcern)},
   {k:"dist", n:"Distance", v:d => d.distance, h:d => d.distance ?? "—", cls:"num"},
   {k:"ns", n:"Seeds reaching", v:d => -d.n_seeds, h:d => d.n_seeds, cls:"num"},
+  {k:"pz", n:"Proximity z", v:d => -(d.prox_z ?? -99), h:d => d.prox_z ?? "—", cls:"num"},
   {k:"seed", n:"Closest seeds", v:d => d.closest_seed, h:d => `<span class="small">${esc(d.closest_seed || "—")}</span>`},
   {k:"tg", n:"Targets in subnetwork", v:d => d.targets, h:d => `<span class="small">${esc(d.targets || "—")}</span>`},
   {k:"se", n:"Side effects", v:d => -d.side_effects, h:d => d.side_effects, cls:"num"}
@@ -596,6 +607,23 @@ function openDrug(d) { selDrug = d;
     <button class="btn" style="margin-top:12px" id="d-to-net">Show in network</button>`;
   $("#d-to-net").onclick = () => { show("network"); focusNode(d.name, true); };
 }
+function proxRows() { const q = $("#p-search").value.toLowerCase(), f = $("#p-dili").value, r = $("#p-reached").checked;
+  return D.prox.filter(d => (!r || d.reached) && (!f || d.dili === f) && (!q || (d.name || d.drug).toLowerCase().includes(q))); }
+const renderProx = sortable($("#p-table"), proxRows, [
+  {k:"name", n:"Drug", v:d => (d.name || d.drug).toLowerCase(), h:d => `${esc(d.name || d.drug)}<div class="small muted">${esc(d.drug)}</div>`},
+  {k:"dili", n:"DILIrank", v:d => d.dili || "~", h:d => diliPill(d.dili)},
+  {k:"z", n:"Proximity z", v:d => -d.z, h:d => `<b>${d.z}</b>`, cls:"num"},
+  {k:"p", n:"p", v:d => d.p, h:d => fmtP(d.p), cls:"num"},
+  {k:"nt", n:"Targets", v:d => -d.n_targets, h:d => d.n_targets, cls:"num"},
+  {k:"re", n:"Diffusion", v:d => d.reached ? 0 : 1, h:d => d.reached ? '<span class="pill">reached</span>' : '<span class="small muted">—</span>'}
+], d => { const hit = D.drugs.find(x => x.name === d.drug); if (hit) openDrug(hit); });
+["#p-search", "#p-dili", "#p-reached"].forEach(s => $(s).addEventListener("input", () => { renderProx();
+  $("#p-count").textContent = `${$("#p-table")._rows.length} of ${D.prox.length} drugs`; }));
+$("#p-export").onclick = () => downloadCSV(`${fileBase}_proximity.csv`, $("#p-table")._rows,
+  [["drugbank_id", d => d.drug], ["drug", d => d.name], ["dilirank", d => d.dili], ["n_targets", d => d.n_targets],
+   ["rwr_score", d => d.score], ["z", d => d.z], ["p", d => d.p], ["reached_by_diffusion", d => d.reached]]);
+$("#p-count").textContent = `${D.prox.length} of ${D.prox.length} drugs`;
+
 $("#dili").innerHTML = `<table><thead><tr><th>DILIrank class</th><th>Reached</th><th>Network</th><th>p</th></tr></thead><tbody>${D.dili.map(x =>
   `<tr><td>${diliPill(x.class)}</td><td class="num">${x.k} / ${x.n}</td><td class="num">${x.K} / ${x.N}</td><td class="num">${fmtP(x.p)}</td></tr>`).join("")}</tbody></table>`;
 
@@ -652,7 +680,7 @@ $("#m-lists").innerHTML = `<dt>Key Characteristics</dt><dd>11 Key Characteristic
   <dt>DILI labels</dt><dd>DILIrank (FDA) classes carried by drug nodes.</dd>`;
 
 // ---- init ---------------------------------------------------------------------
-renderTerms(); renderDrugs(); renderGenes(); drawVolcano(); drawRadar();
+renderTerms(); renderDrugs(); renderProx(); renderGenes(); drawVolcano(); drawRadar();
 const v0 = location.hash.slice(1);
 show(VIEWS.some(v => v[0] === v0) ? v0 : "overview");
 addEventListener("hashchange", () => VIEWS.some(v => "#" + v[0] === location.hash) && show(location.hash.slice(1)));

@@ -99,8 +99,19 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
         paste(unique(res_report$drugs.targets$target_display_name[res_report$drugs.targets$drug_name == d]), collapse = ", "), "")
     drugs$side_effects <- vapply(drugs$name, function(d) sum(se$drug_id == d), 0)
 
-    # Exploratory DILI signal: are DILI-labelled drugs over-represented among reached drugs?
     all_drugs <- full_va[full_va$type == "drug/compound", ]
+
+    # Network proximity: every drug of the network scored against the signature,
+    # not just the ones the diffusion reached.
+    prox <- network_proximity(complete_network, va$name[va$input_diffusion %in% TRUE])
+    prox$name <- all_drugs$display_name[match(prox$drug, all_drugs$name)]
+    prox$dili <- all_drugs$vDILIConcern[match(prox$drug, all_drugs$name)]
+    prox$reached <- prox$drug %in% drugs$name
+    prox <- prox[, c("drug", "name", "dili", "n_targets", "score", "z", "p", "reached")]
+    prox$score <- round(prox$score, 2); prox$z <- round(prox$z, 2)
+    drugs$prox_z <- prox$z[match(drugs$name, prox$drug)]
+
+    # Exploratory DILI signal: are DILI-labelled drugs over-represented among reached drugs?
     dili <- lapply(c("vMost-DILI-Concern", "vLess-DILI-Concern", "Ambiguous DILI-concern", "vNo-DILI-Concern"), function(cl) {
         k <- sum(drugs$vDILIConcern %in% cl); n <- nrow(drugs)
         K <- sum(all_drugs$vDILIConcern %in% cl); N <- nrow(all_drugs)
@@ -119,7 +130,7 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
         counts = list(de = sum(genes$de),seeds = sum(nodes$seed & nodes$type == "gene"),
                       nodes = nrow(nodes), edges = nrow(edges)),
         nodes = nodes, edges = edges, terms = terms, genes = genes,
-        drugs = drugs, side_effects = se, dili = dili,
+        drugs = drugs, side_effects = se, dili = dili, prox = prox,
         kc = sort(unique(hepatotox_kc$kc)),
         kc_background = as.list(table(hepatotox_kc$kc[hepatotox_kc$pathway_id %in% full_va$name])))
 
