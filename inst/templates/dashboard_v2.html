@@ -37,7 +37,7 @@
   --m-ora:#c08ae8;--m-gsea:#4cc9b8;--m-dif:#5ea8ff;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;overflow-x:clip}
 body{background:var(--adlab-canvas);color:var(--adlab-ink);font:14px/1.45 var(--adlab-font-sans)}
 a{color:var(--adlab-link)}a:hover{color:var(--adlab-link-hover)}
 button,select,input{font:inherit;color:inherit}
@@ -98,7 +98,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--adlab-primary);color:var(--adlab-on-primary);border-color:transparent}
 .btn{border:0;background:var(--adlab-primary);color:var(--adlab-on-primary);border-radius:var(--adlab-radius-pill);padding:7px 14px;cursor:pointer;font-weight:600;font-size:12.5px}
 .btn.ghost{background:var(--adlab-glass-strong);color:var(--adlab-ink);border:1px solid var(--adlab-rule)}
-.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled{background:var(--adlab-rule);color:var(--adlab-ink-soft);cursor:not-allowed}
 /* network */
 /* absolute: a percentage height would let vis-network grow the canvas in a resize loop */
 .card.canvas{position:relative;min-height:520px}
@@ -147,7 +147,7 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
         <h2>Hepatotoxicity profile <span class="pill">meta-score</span></h2>
         <p class="hint">Per layer, over-representation of hepatotoxicity-linked nodes among the nodes the diffusion reached (one-sided Fisher vs. the whole layer). Outside the dashed ring = adjusted p &lt; 0.05.</p>
         <div class="g-2" style="display:grid;gap:4px;align-items:center">
-          <svg id="radar" viewBox="0 0 420 340" style="width:100%;height:auto"></svg>
+          <svg id="radar" role="img" aria-label="Hepatotoxicity meta-score radar" viewBox="0 0 420 340" style="width:100%;height:auto"></svg>
           <div id="radar-table" class="small"></div>
         </div>
       </div>
@@ -207,7 +207,7 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
         <div class="legend"><span><i style="background:var(--m-ora)"></i>ORA</span><span><i style="background:var(--m-gsea)"></i>GSEA</span><span><i style="background:var(--m-dif)"></i>Diffusion</span>
           <span class="muted">dot size = fold enrichment / |NES| / z · hover for values · click to open</span>
           <button class="chip" id="t-plot-toggle" aria-pressed="true" style="margin-left:auto">Hide plot</button></div>
-        <svg id="t-plot" style="width:100%;height:auto"></svg>
+        <svg id="t-plot" role="img" aria-label="Term significance by method" style="width:100%;height:auto"></svg>
       </div>
       <div class="tbl-wrap" id="t-tbl-wrap"><table id="t-table"></table></div>
     </div>
@@ -253,7 +253,7 @@ code{font-family:var(--adlab-font-mono);color:var(--adlab-code-fg);background:va
       <h2>Signature</h2>
       <p class="hint" id="sig-hint"></p>
       <div class="legend"><span><i style="background:var(--adlab-mute)"></i>Not DE</span><span><i style="background:var(--adlab-accent-4)"></i>DE</span><span><i style="background:var(--adlab-accent-3)"></i>Network seed</span></div>
-      <svg id="volcano" viewBox="0 0 600 420" style="width:100%;height:auto"></svg>
+      <svg id="volcano" role="img" aria-label="Signature volcano plot" viewBox="0 0 600 420" style="width:100%;height:auto"></svg>
     </div>
     <div class="card read">
       <h2>Differentially expressed genes</h2>
