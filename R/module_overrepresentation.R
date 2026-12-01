@@ -62,7 +62,7 @@ module_overrepresentation <- function(route_result, toxic_modules,
 
     if (is.null(modules)) {
         env <- new.env()
-        utils::data("module_ppi_M1_20231211", package = "CENetwork", envir = env)
+        utils::data("module_ppi_M1_20231211", package = "hepatoflow", envir = env)
         modules <- env[["module_ppi_M1_20231211"]]
     }
     if (!all(c("module", "molecule") %in% colnames(modules))) {
@@ -131,7 +131,7 @@ toxic_modules <- function(network, modules = NULL, qval = 0.05) {
     stopifnot(is(network, "igraph"))
     if (is.null(modules)) {
         env <- new.env()
-        utils::data("module_ppi_M1_20231211", package = "CENetwork", envir = env)
+        utils::data("module_ppi_M1_20231211", package = "hepatoflow", envir = env)
         modules <- env[["module_ppi_M1_20231211"]]
     }
     go <- igraph::V(network)$name[igraph::V(network)$type == "GO"]

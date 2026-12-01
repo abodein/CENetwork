@@ -1,5 +1,5 @@
 ---
-title: "CENetwork"
+title: "hepatoflow"
 subtitle: "Liver Network Diffusion"
 output: 
   BiocStyle::html_document:
@@ -36,13 +36,13 @@ In this manual, we detail the characteristics of the global liver network and gu
 # install devtools
 install.packages("devtools")
 # install the package (last version)
-devtools::install_github("abodein/CENetwork")
+devtools::install_github("abodein/hepatoflow")
 ```
 
 
 ```{r load, eval = TRUE}
 # load the package
-library(CENetwork)
+library(hepatoflow)
 ```
 
 ## Install Cytoscape

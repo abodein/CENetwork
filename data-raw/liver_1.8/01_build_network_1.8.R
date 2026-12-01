@@ -17,12 +17,12 @@
 # Noms de pathway -> R-HSA via ressources/ReactomePathways.txt.
 # Dependance dev : readxl (parse xlsx) ; non ajoutee aux Imports du package.
 #
-# Executer depuis la racine du package CENetwork.
+# Executer depuis la racine du package hepatoflow.
 # =============================================================================
 
 suppressMessages({library(readxl); library(igraph); library(tidyverse)})
 
-PKG   <- "/Users/antoine/Documents/DEV/CENetwork"
+PKG   <- "/Users/antoine/Documents/DEV/hepatoflow"
 RES   <- file.path(PKG, "data-raw/liver_1.8/ressources")
 F008  <- file.path(RES, "toxsci-25-0020-File008.xlsx")
 NAMEF <- file.path(RES, "ReactomePathways.txt")

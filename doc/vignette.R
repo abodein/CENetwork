@@ -7,11 +7,11 @@ library(igraph)
 #  # install devtools
 #  install.packages("devtools")
 #  # install the package (last version)
-#  devtools::install_github("abodein/CENetwork")
+#  devtools::install_github("abodein/hepatoflow")
 
 ## ----load, eval = TRUE--------------------------------------------------------
 # load the package
-library(CENetwork)
+library(hepatoflow)
 
 ## ---- eval = FALSE, echo=TRUE-------------------------------------------------
 #  # return an error if Cytoscape can not be found

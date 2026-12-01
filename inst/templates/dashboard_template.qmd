@@ -37,7 +37,7 @@ complete_network <- readRDS("{{PATH_COMPLETE_NETWORK}}")
 se_to_severity  <- readRDS("{{PATH_SE_TO_SEVERITY}}")
 
 # Package data
-data("module_ppi_M1_20231211", package = "CENetwork")
+data("module_ppi_M1_20231211", package = "hepatoflow")
 
 # Node type colour palette
 protein_color <- "#ffa500"
@@ -129,7 +129,7 @@ graph_module_info <- module_ppi_M1_20231211 %>%
   arrange(desc(k)) %>%
   mutate(K = sum(k), N = sum(n)) %>%
   nest(count = -module) %>%
-  mutate(contingency = imap(count, ~CENetwork:::make_contingency(k = .x$k, K = .x$K, n = .x$n, N = .x$N))) %>%
+  mutate(contingency = imap(count, ~hepatoflow:::make_contingency(k = .x$k, K = .x$K, n = .x$n, N = .x$N))) %>%
   mutate(pvalue = map_dbl(contingency, ~fisher.test(.x, alternative = "greater")$p.value)) %>%
   mutate(padj   = p.adjust(.$pvalue, method = "fdr")) %>%
   dplyr::select(module, count, pvalue, padj) %>%
@@ -184,7 +184,7 @@ stat_enrich_drugs <- tribble(
   ) %>%
   group_by(name) %>%
   nest(count = c(k, K, n, N)) %>%
-  mutate(contingency = imap(count, ~CENetwork:::make_contingency(k = .x$k, K = .x$K, n = .x$n, N = .x$N))) %>%
+  mutate(contingency = imap(count, ~hepatoflow:::make_contingency(k = .x$k, K = .x$K, n = .x$n, N = .x$N))) %>%
   mutate(p.value = map_dbl(contingency, ~fisher.test(.x, alternative = "greater")$p.value)) %>%
   mutate(padj    = p.adjust(p.value, method = "fdr")) %>%
   mutate(
@@ -207,9 +207,9 @@ gost_plot_path <- gostplot(gost_res_path)
 
 # Permutation enrichment — joined into pathway/GO tables when available
 # getFromNamespace works even if the function is not yet exported (dev workflow).
-# CENetwork namespace is already loaded via data(..., package = "CENetwork") above.
+# hepatoflow namespace is already loaded via data(..., package = "hepatoflow") above.
 .cde_fn <- tryCatch(
-  getFromNamespace("compute_diffusion_enrichment", "CENetwork"),
+  getFromNamespace("compute_diffusion_enrichment", "hepatoflow"),
   error = function(e) NULL
 )
 
@@ -387,7 +387,7 @@ list(color = se_color, value = sum(g_attr$type == "side_effect"))
 #| title: "General enrichment"
 #| expandable: true
 try(res_report$radar_plots_data$interest %>%
-      CENetwork:::make_ggradar(max.upper.limit = 30, interactive = TRUE))
+      hepatoflow:::make_ggradar(max.upper.limit = 30, interactive = TRUE))
 ```
 
 ### Column {width=70% .tabset .flow}
@@ -682,7 +682,7 @@ ggplotly(Module_enrich_plot)
 ```{r}
 #| title: "Enrichment in Toxic modules"
 try(res_report$radar_plots_data$module_GOTox %>%
-      CENetwork:::make_ggradar(max.upper.limit = 30, interactive = TRUE))
+      hepatoflow:::make_ggradar(max.upper.limit = 30, interactive = TRUE))
 ```
 
 ```{r}

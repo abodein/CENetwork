@@ -31,7 +31,7 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
     stopifnot(all(c("gene_name", "fold_change", "fdr") %in% names(signature)))
 
     hepatotox_kc <- NULL
-    utils::data("hepatotox_kc", package = "CENetwork", envir = environment())
+    utils::data("hepatotox_kc", package = "hepatoflow", envir = environment())
 
     g  <- res_diffusion$network
     va <- igraph::as_data_frame(g, what = "vertices")
@@ -115,7 +115,7 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
     # Set-level test; the per-module test of report() has no power here (37
     # molecules over 305 modules, nothing survives FDR).
     module_ppi_M1_20231211 <- NULL   # declared for R CMD check; data() fills it
-    utils::data("module_ppi_M1_20231211", package = "CENetwork", envir = environment())
+    utils::data("module_ppi_M1_20231211", package = "hepatoflow", envir = environment())
     tm <- toxic_modules(complete_network, module_ppi_M1_20231211)
     tox <- attr(tm, "toxic")
     mo <- module_overrepresentation(res_diffusion, toxic_modules = tox,
@@ -157,7 +157,7 @@ produce_dashboard <- function(res_diffusion, res_report, enrichment, signature,
         kc = sort(unique(hepatotox_kc$kc)),
         kc_background = as.list(table(hepatotox_kc$kc[hepatotox_kc$pathway_id %in% full_va$name])))
 
-    tpl  <- paste(readLines(system.file("templates", "dashboard_v2.html", package = "CENetwork"), warn = FALSE), collapse = "\n")
+    tpl  <- paste(readLines(system.file("templates", "dashboard_v2.html", package = "hepatoflow"), warn = FALSE), collapse = "\n")
     vis  <- system.file("htmlwidgets", "lib", "vis", package = "visNetwork")
     json <- jsonlite::toJSON(data, dataframe = "rows", na = "null", auto_unbox = TRUE, digits = I(4))
     # gsub() would interpret backslashes in the payload: substitute with fixed strings

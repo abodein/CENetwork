@@ -1,4 +1,4 @@
-# CENetwork (development)
+# hepatoflow (development)
 
 ### Interactive hypothesis dashboard
 
@@ -65,12 +65,12 @@
   repeated compound x ontology strip. `ggh4x` joins `Suggests`; `ggvenn` and `patchwork`
   leave it — the Venn was their only use.
 
-# CENetwork 1.1.0 (2026-08-05)
+# hepatoflow 1.1.0 (2026-08-05)
 
 ### Breaking-free of netOmics
 
 - netOmics is removed from `Imports`. The package is deprecated in Bioconductor
-  (removed in 3.21), which would have made CENetwork uninstallable and its
+  (removed in 3.21), which would have made hepatoflow uninstallable and its
   datasets non-reproducible.
 - New exported function `combine_layers()`: merges two layers of a multi-layer
   network, or connects a layer to new nodes through a table of interactions.
@@ -82,7 +82,7 @@
 - Dropped stale `@importFrom netOmics` tags in `get_route()` (the imported
   functions were not called).
 
-# CENetwork 1.0.2 (2026-05-25)
+# hepatoflow 1.0.2 (2026-05-25)
 
 ### New features
 

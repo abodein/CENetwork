@@ -851,7 +851,7 @@ export_report_tables <- function(res_report, filepath){
 }
 
 
-#' Produce a Quarto dashboard from CENetwork report results
+#' Produce a Quarto dashboard from hepatoflow report results
 #'
 #' Generates a self-contained `.qmd` Quarto dashboard file from the output of
 #' \code{report()} and \code{get_route()}.  Optionally renders it to HTML via
@@ -934,9 +934,9 @@ produce_quarto_dashboard <- function(res_report,
 
     # Read template and substitute placeholders --------------------------------
     template_path <- system.file("templates", "dashboard_template.qmd",
-                                 package = "CENetwork")
+                                 package = "hepatoflow")
     if (!nzchar(template_path)) {
-        stop("Dashboard template not found. Is CENetwork installed / loaded with devtools::load_all()?")
+        stop("Dashboard template not found. Is hepatoflow installed / loaded with devtools::load_all()?")
     }
 
     qmd <- paste(readLines(template_path, warn = FALSE), collapse = "\n")

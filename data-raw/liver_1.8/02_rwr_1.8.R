@@ -9,7 +9,7 @@
 # generate_closest_dfr + get_all_routes), restart = 0.7. Le calcul materialise
 # une matrice dense n x n (~29 800 noeuds connectes) -> plusieurs Go de RAM.
 #
-# Executer depuis la racine du package CENetwork.
+# Executer depuis la racine du package hepatoflow.
 # =============================================================================
 
 suppressMessages({
@@ -18,7 +18,7 @@ suppressMessages({
                     attach_testthat = FALSE)   # expose pipeline_RWR (interne)
 })
 
-PKG <- "/Users/antoine/Documents/DEV/CENetwork"
+PKG <- "/Users/antoine/Documents/DEV/hepatoflow"
 load(file.path(PKG, "data/liver_1.8_network.rda"))  # -> liver_1.8_network
 
 message("pipeline_RWR (restart=0.7) sur liver_1.8 ...")

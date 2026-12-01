@@ -1,5 +1,5 @@
 ---
-title: "CENetwork"
+title: "hepatoflow"
 subtitle: "Liver Network Diffusion"
 output:
   html_document:
@@ -18,7 +18,7 @@ output:
     df_print: paged
     fig_caption: true
 vignette: >
-  %\VignetteIndexEntry{CENetwork – Liver Network Diffusion}
+  %\VignetteIndexEntry{hepatoflow – Liver Network Diffusion}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -27,12 +27,12 @@ vignette: >
 knitr::opts_chunk$set(fig.align = "center", message = FALSE, warning = FALSE)
 library(tidyverse)
 library(igraph)
-library(CENetwork)
+library(hepatoflow)
 ```
 
 # Introduction
 
-CENetwork enables biological signal diffusion over a multi-layer liver network.
+hepatoflow enables biological signal diffusion over a multi-layer liver network.
 Starting from a list of seed molecules (genes, proteins, or drugs), the package
 traces shortest paths through the network layers and extracts a biologically
 meaningful subnetwork.
@@ -57,11 +57,11 @@ The workflow covers four steps:
 
 ```{r install, eval = FALSE}
 install.packages("devtools")
-devtools::install_github("abodein/CENetwork")
+devtools::install_github("abodein/hepatoflow")
 ```
 
 ```{r load, eval = FALSE}
-library(CENetwork)
+library(hepatoflow)
 ```
 
 ## Install Cytoscape (optional, for export)

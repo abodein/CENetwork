@@ -1,4 +1,4 @@
-# CENetwork: Network exploration
+# hepatoflow: Network exploration
 
 This package provides a multi-omics network and allows diffusion analysis from a gene list of nodes.
 
@@ -53,10 +53,10 @@ if (!requireNamespace("devtools", quietly = TRUE))
     install.packages("devtools")
 
 # install the package (last version)
-devtools::install_github("abodein/CENetwork")
+devtools::install_github("abodein/hepatoflow")
 
 # load the package
-library(CENetwork)
+library(hepatoflow)
 ```
 
 ### Install Cytoscape
@@ -72,12 +72,12 @@ RCy3::cytoscapePing()
 
 ## Where to start?
 
-Please check this package [vignette](https://github.com/abodein/CENetwork/blob/main/doc/vignette.html). You can download and open the html file in your browser.
-Another good place to start is to check the package documentation `?CENetwork`.
+Please check this package [vignette](https://github.com/abodein/hepatoflow/blob/main/doc/vignette.html). You can download and open the html file in your browser.
+Another good place to start is to check the package documentation `?hepatoflow`.
 
 ## Maintainer
 Antoine Bodein (<bodein.antoine@gmail.com>)
 
 ## Bugs/Feature requests
 
-If you have any bugs or feature requests, [let us know](https://github.com/abodein/CENetwork/issues). Thanks!
+If you have any bugs or feature requests, [let us know](https://github.com/abodein/hepatoflow/issues). Thanks!

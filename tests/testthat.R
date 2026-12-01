@@ -1,4 +1,4 @@
 library(testthat)
-library(CENetwork)
+library(hepatoflow)
 
-test_check("CENetwork")
+test_check("hepatoflow")

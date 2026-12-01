@@ -69,7 +69,7 @@ compute_diffusion_enrichment <- function(route_result,
         stop("No permutation results found. Re-run get_route() with do_permutation = TRUE.")
     }
     if (is.null(route_result$observed_visit_counts)) {
-        stop("'observed_visit_counts' missing. Please update CENetwork to the latest version.")
+        stop("'observed_visit_counts' missing. Please update hepatoflow to the latest version.")
     }
 
     # --- Extract observed visit counts for target nodes -----------------------

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CENetwork · __TITLE__</title>
+<title>hepatoflow · __TITLE__</title>
 <style>/*__VIS_CSS__*/</style>
 <style>
 /* AD Lab tokens (adlab-brand skill, adlab-tokens.css) — light reference + dark */
@@ -298,7 +298,7 @@ const fmtP = p => p == null ? "—" : p < 1e-3 ? p.toExponential(1) : p.toFixed(
 const fmt = (x, d = 2) => x == null ? "—" : (+x).toFixed(d);
 const CUT = D.padj_cut;
 const METHODS = [{k:"ora", n:"ORA", c:"--m-ora"}, {k:"gsea", n:"GSEA", c:"--m-gsea"}, {k:"dif", n:"Diffusion", c:"--m-dif"}];
-// Original CENetwork layer palette (grey GO darkened to #8a8a8a for contrast)
+// Original hepatoflow layer palette (grey GO darkened to #8a8a8a for contrast)
 const TYPES = {"gene":["Gene","#5aa9cf"],"protein":["Protein","#ff8c00"],"GO":["GO term","#8a8a8a"],
   "pathway":["Reactome pathway","#2f9ec2"],"drug/compound":["Drug","#ff00b4"],"side_effect":["Side effect","#8aa81e"]};
 const KC_SHORT = {"ACTIVATES STRESS SIGNALING PATHWAYS":"Stress signalling","ALTERS CELL PROLIFERATION AND CELL DEATH":"Proliferation / cell death",
@@ -697,7 +697,7 @@ $("#m-params").innerHTML = `<h2>Parameters</h2><dl class="kv">${Object.entries(P
   <dt>significance</dt><dd>adjusted p &lt; ${CUT} (Benjamini–Hochberg, all methods)</dd><dt>subnetwork</dt><dd>${D.counts.nodes} nodes, ${D.counts.edges} edges</dd></dl>
   <h2 style="margin-top:16px">Methods</h2><dl class="kv"><dt>ORA</dt><dd>clusterProfiler <code>enrichGO</code> (BP) / ReactomePA <code>enrichPathway</code>; universe = all measured genes</dd>
   <dt>GSEA</dt><dd>clusterProfiler <code>gseGO</code> / ReactomePA <code>gsePathway</code> on the full log2FC-ranked list</dd>
-  <dt>Diffusion</dt><dd>Random walk with restart on the liver heterogeneous network (CENetwork <code>get_route</code>); visit counts compared to ${esc(P.n_permut)} size-matched random seed sets</dd></dl>`;
+  <dt>Diffusion</dt><dd>Random walk with restart on the liver heterogeneous network (hepatoflow <code>get_route</code>); visit counts compared to ${esc(P.n_permut)} size-matched random seed sets</dd></dl>`;
 $("#m-lists").innerHTML = `<dt>Key Characteristics</dt><dd>11 Key Characteristics of hepatotoxicants (Rusyn et al. 2021); Reactome pathway assignment of Tsai et al. 2025 (Toxicol Sci). ${Object.values(D.kc_background).reduce((a, b) => a + b, 0)} pathway–KC links in the network.</dd>
   <dt>GO terms</dt><dd>Curated hepatotoxicity GO terms forming the GO layer of the network.</dd>
   <dt>Gene lists</dt><dd>Hepatotoxicity gene lists from Toxicology (2014) and Toxicology in Vitro (2020) publications, plus an in-house list (flags on network genes and proteins).</dd>

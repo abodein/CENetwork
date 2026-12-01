@@ -2,7 +2,7 @@
 % Please edit documentation in R/report.R
 \name{produce_quarto_dashboard}
 \alias{produce_quarto_dashboard}
-\title{Produce a Quarto dashboard from CENetwork report results}
+\title{Produce a Quarto dashboard from hepatoflow report results}
 \usage{
 produce_quarto_dashboard(
   res_report,

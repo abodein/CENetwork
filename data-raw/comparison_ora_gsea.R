@@ -32,7 +32,7 @@ path_signature <- file.path("~", "Documents", "Projects", "LO_cosmetic_europe",
 
 # --- Load inputs -------------------------------------------------------------
 
-# loaded from data/ rather than data(): the installed CENetwork build does not
+# loaded from data/ rather than data(): the installed hepatoflow build does not
 # ship the 1.8 network yet
 load("data/liver_1.8_network.rda")
 load("data/signature_maison.rda")

@@ -1,4 +1,4 @@
-#' CENetwork: Network exploration
+#' hepatoflow: Network exploration
 #'
 #' This package provides a multi-omics network and allows diffusion analysis from a gene list of nodes.
 #'
@@ -30,7 +30,7 @@
 #'
 #'
 #' @docType package
-#' @name CENetwork
+#' @name hepatoflow
 #'
 NULL
 #> NULL

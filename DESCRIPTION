@@ -1,4 +1,4 @@
-Package: CENetwork
+Package: hepatoflow
 Type: Package
 Title: Liver network diffusion exploration
 Version: 1.1.0

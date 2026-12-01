@@ -8,7 +8,7 @@
 #' \code{netOmics:::merge_graphs()} (netOmics 1.x, GPL-3, Bodein et al.),
 #' restricted to the two cases used to build the liver networks. netOmics is
 #' deprecated in Bioconductor (removed in 3.21); internalising these keeps
-#' CENetwork installable and its data reproducible in the long run. The original
+#' hepatoflow installable and its data reproducible in the long run. The original
 #' behaviour is preserved as-is, including attribute type coercion, so that
 #' networks rebuilt with this function are identical to the published ones.
 #'

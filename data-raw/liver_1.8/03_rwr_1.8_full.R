@@ -18,7 +18,7 @@
 #   (M^-1)[S,] = t( solve(t(M), E_S) )              (E_S = colonnes indicatrices de S)
 # Cout : solve creux (LU) + |S| back-solves ; resultat dense |S| x n (~1.5 Go).
 #
-# Executer depuis la racine du package CENetwork.
+# Executer depuis la racine du package hepatoflow.
 # =============================================================================
 
 suppressMessages({
@@ -27,13 +27,13 @@ suppressMessages({
                     attach_testthat = FALSE)   # generate_closest_dfr, get_all_routes (internes)
 })
 
-PKG     <- "/Users/antoine/Documents/DEV/CENetwork"
+PKG     <- "/Users/antoine/Documents/DEV/hepatoflow"
 RESTART <- 0.7
 load(file.path(PKG, "data/liver_1.8_full_network.rda"))  # -> liver_1.8_full_network
 g <- liver_1.8_full_network
 
 # ---- transition matrix (comme RWR_build_complete) ----
-Xi      <- CENetwork:::remove_unconnected_nodes(g)
+Xi      <- hepatoflow:::remove_unconnected_nodes(g)
 seed_xi <- V(Xi)$name
 n       <- length(seed_xi)
 A       <- as_adjacency_matrix(Xi, sparse = TRUE)
